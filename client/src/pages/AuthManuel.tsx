@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 
+const BACKEND_API = import.meta.env.VITE_BACKEND_API
+
 const AuthManuel = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
@@ -17,7 +19,7 @@ const AuthManuel = () => {
     setError('');
 
     const endpoint = isLogin ? '/api/auth/login' : '/api/auth/signup';
-    const url = `http://localhost:5000${endpoint}`;
+    const url = `${BACKEND_API}${endpoint}`;
     const body = isLogin ? { email, password } : { username, email, password };
 
     try {

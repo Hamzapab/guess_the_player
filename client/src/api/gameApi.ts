@@ -4,7 +4,7 @@ const BACKEND_API = import.meta.env.VITE_BACKEND_API
 
 
 export const createGame = async (language: 'en' | 'fr' | 'ar', token: string | null) => {
-  const response = await fetch('http://localhost:5000/api/games/create', {
+  const response = await fetch(`${BACKEND_API}/api/games/create`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -24,7 +24,7 @@ export const createGame = async (language: 'en' | 'fr' | 'ar', token: string | n
 
 export const roomExists = async (roomCode: string): Promise<string> => {
   try {
-    const res = await fetch(`http://localhost:5000/api/games/${roomCode}` , {method : "POST"});
+    const res = await fetch(`${BACKEND_API}/api/games/${roomCode}` , {method : "POST"});
 
     if (res.status === 404) {
       return "not found";           // room doesn't exist
@@ -55,7 +55,7 @@ export const fetchPlayers = async (token: string | null, query : string , signal
     throw new Error('Not authenticated');
   }
 
-  const response = await fetch(`http://localhost:5000/api/players/search?q=${query}`, {
+  const response = await fetch(`${BACKEND_API}/api/players/search?q=${query}`, {
     method: 'GET',
     headers: {
       'Authorization': `Bearer ${token}`,

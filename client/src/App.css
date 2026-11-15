@@ -72,10 +72,22 @@ body{
 .cl-formFieldInput{
   background-color: #111722;
   color: white;
+  margin: 0 1px;
 }
 
 .cl-formFieldInput::placeholder {
   color: #92A4C9;
+}
+.cl-identityPreview{
+ justify-content: start; 
+}
+.cl-identityPreview * {
+  color: white !important;
+  margin: 0;
+}
+
+.cl-formFieldAction__password{
+  color:#4b5563;
 }
 
 .cl-formButtonPrimary{
