@@ -70,7 +70,11 @@
     "defeat": "Defeat",
     "gameOver": "Game Over",
     "lossMessage": "Better luck next time! Your opponent correctly guessed your secret player first.",
-    "returnHome": "Return to Home"
+    "returnHome": "Return to Home",
+    "pointsLost": "Points lost",
+    "pointsEarned": "Points earned",
+    "totalPoints": "Total points",
+    "seasonPoints": "Season points"
   },
    "gameCancelled": {
     "badge": "Match Cancelled",

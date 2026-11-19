@@ -9,6 +9,7 @@ export const handleMatchCompletion = async (
   winnerData: { username: string; avatar?: string },
   loserData: { username: string; avatar?: string }
 ) => {
+
   try {
 
     // TO-DO : change later with env variable
@@ -16,6 +17,7 @@ export const handleMatchCompletion = async (
     // calculate points
     const winnerPoints = calculatePointsEarned(totalQuestionsUsed, true);
     const loserPoints = calculatePointsEarned(totalQuestionsUsed, false); 
+    console.log("WINNNNER POINTS :"  + winnerPoints )
 
     // 1. Update Winner Stats
     await updateUserStats({

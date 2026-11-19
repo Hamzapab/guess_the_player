@@ -1,24 +1,65 @@
-import { Trophy, Frown, Home, Sparkles } from 'lucide-react';
+import { Trophy, Frown, Home, Sparkles, TrendingDown, TrendingUp } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { useAuth } from '@clerk/clerk-react';
 import { useTranslation } from 'react-i18next';
-import { useEffect } from 'react';
+import { calculatePointsEarned } from '../utils/calculeGamePoints';
+import { getMyStats } from "../api/gameApi";
+import { useEffect , useState } from 'react';
+
+
+type Stats = {
+  seasonPoints : number,
+  globalPoints : number
+}
 
 export const GameOverModal = () => {
   const { t } = useTranslation();
   const { userId } = useAuth();
   const currentUserId = userId;
-  
+
   const winnerId = useGameStore((state) => state.winnerId);
+  const history = useGameStore((state) => state.history);
   const status = useGameStore((state) => state.status);
-  const latestAction = useGameStore((state) => 
+  const latestAction = useGameStore((state) =>
     state.history.length > 0 ? state.history[state.history.length - 1].action : null
   );
+
   const setRoomState = useGameStore((state) => state.setRoomState);
 
   const isFinished = status === 'finished';
 
-   useEffect(() => {
+  const [seasonId] = useState<string>("Season_1");
+  const [ stats , setStats] =  useState<Stats | null>(null)
+
+  console.log("this is user id :" + currentUserId )
+  console.log("this is season :" + seasonId )
+
+  // fetch my Stats 
+  useEffect(() => {
+      const fetchMyStats = async () => {
+     
+        try {
+       
+          const response = await getMyStats(currentUserId ?? "", seasonId);
+          const data = await response;
+  
+          if (data.success) {
+             setStats({
+              seasonPoints: data.season?.stats?.points ?? 0,
+              globalPoints: data.global?.stats?.points ?? 0,
+            });
+          } else {
+            console.log(data.message || "Failed to load Stats data.");
+          }
+        } catch (err) {
+          console.error("Stats fetch error:", err);
+        } 
+      };
+  
+      fetchMyStats();
+    }, [seasonId, currentUserId]);
+
+  useEffect(() => {
     if (!isFinished) return;
 
     window.history.pushState({ gameOverModal: true }, '', window.location.href);
@@ -34,10 +75,14 @@ export const GameOverModal = () => {
     };
   }, [isFinished]);
 
+
+
   // Only show  when the game status is 'finished'
   if (status !== 'finished') return null;
 
   const isWinner = winnerId === currentUserId;
+  const gameQst = history.map((e) => e.action === "question").length;
+  const pointsEarned = calculatePointsEarned(gameQst, isWinner)
 
   const handleGoHome = () => {
     setRoomState({ roomId: null, status: null, myTargetCard: null, winnerId: null });
@@ -45,27 +90,27 @@ export const GameOverModal = () => {
   };
 
   let winText;
-  
+
   if (latestAction === 'surrender') {
     winText = t("gameOver.quitWin");
   } else {
     winText = t("gameOver.deductionWin");
+    
   }
+
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 select-none animate-in fade-in duration-300">
       <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center shadow-2xl relative overflow-hidden">
-        
+
         {/* Dynamic Background Glow Effect */}
         <div
-          className={`absolute -top-16 -left-16 w-36 h-36 rounded-full blur-3xl pointer-events-none ${
-            isWinner ? 'bg-amber-500/20' : 'bg-red-500/15'
-          }`}
+          className={`absolute -top-16 -left-16 w-36 h-36 rounded-full blur-3xl pointer-events-none ${isWinner ? 'bg-amber-500/20' : 'bg-red-500/15'
+            }`}
         />
         <div
-          className={`absolute -bottom-16 -right-16 w-36 h-36 rounded-full blur-3xl pointer-events-none ${
-            isWinner ? 'bg-emerald-500/20' : 'bg-rose-500/15'
-          }`}
+          className={`absolute -bottom-16 -right-16 w-36 h-36 rounded-full blur-3xl pointer-events-none ${isWinner ? 'bg-emerald-500/20' : 'bg-rose-500/15'
+            }`}
         />
 
         {/*  VICTORY CASE */}
@@ -90,6 +135,35 @@ export const GameOverModal = () => {
                 {winText}
               </p>
             </div>
+            <div className="grid grid-cols-3 gap-2 max-w-sm mx-auto">
+              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-2 py-3">
+                <p className="text-[10px] font-medium uppercase leading-tight tracking-widest rtl:tracking-normal text-emerald-300/80">
+                  {t("gameOver.pointsEarned")}
+                </p>
+                <p className="mt-1 flex items-center justify-center gap-1 text-xl font-black tabular-nums text-emerald-400">
+                  <TrendingUp size={16} />
+                  <span dir="ltr">+{Math.abs(pointsEarned)}</span>
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 px-2 py-3">
+                <p className="text-[10px] font-medium uppercase leading-tight tracking-widest rtl:tracking-normal text-slate-400">
+                  {t("gameOver.seasonPoints")}
+                </p>
+                <p className="mt-1 text-xl font-black tabular-nums text-white">
+                  {stats?.seasonPoints}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 px-2 py-3">
+                <p className="text-[10px] font-medium uppercase leading-tight tracking-widest rtl:tracking-normal text-slate-400">
+                  {t("gameOver.totalPoints")}
+                </p>
+                <p className="mt-1 text-xl font-black tabular-nums text-white">
+                  {stats?.globalPoints}
+                </p>
+              </div>
+            </div>
           </div>
         ) : (
           /* DEFEAT CASE */
@@ -109,19 +183,47 @@ export const GameOverModal = () => {
                 {t("gameOver.lossMessage")}
               </p>
             </div>
+            <div className="grid grid-cols-3 gap-2 max-w-sm mx-auto">
+              <div className="rounded-xl border border-rose-500/20 bg-rose-500/10 px-2 py-3">
+                <p className="text-[10px] font-medium uppercase leading-tight tracking-widest rtl:tracking-normal text-rose-300/80">
+                  {t("gameOver.pointsLost")}
+                </p>
+                <p className="mt-1 flex items-center justify-center gap-1 text-xl font-black tabular-nums text-rose-400">
+                  <TrendingDown size={16} />
+                  <span dir="ltr">-{Math.abs(pointsEarned)}</span>
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 px-2 py-3">
+                <p className="text-[10px] font-medium uppercase leading-tight tracking-widest rtl:tracking-normal text-slate-400">
+                  {t("gameOver.seasonPoints")}
+                </p>
+                <p className="mt-1 text-xl font-black tabular-nums text-white">
+                  {stats?.seasonPoints}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 px-2 py-3">
+                <p className="text-[10px] font-medium uppercase leading-tight tracking-widest rtl:tracking-normal text-slate-400">
+                  {t("gameOver.totalPoints")}
+                </p>
+                <p className="mt-1 text-xl font-black tabular-nums text-white">
+                  {stats?.globalPoints}
+                </p>
+              </div>
+            </div>
           </div>
         )}
 
-  
+
         <div className="my-6 h-px w-full bg-slate-800/80" />
 
         <button
           onClick={handleGoHome}
-          className={`w-full py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2.5 transition-all shadow-lg ${
-            isWinner
-              ? 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 shadow-emerald-500/20'
-              : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 shadow-slate-950/50'
-          }`}
+          className={`w-full py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2.5 transition-all shadow-lg ${isWinner
+            ? 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 shadow-emerald-500/20'
+            : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 shadow-slate-950/50'
+            }`}
         >
           <Home size={18} />
           <span>{t("gameOver.returnHome")}</span>

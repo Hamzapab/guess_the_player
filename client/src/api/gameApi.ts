@@ -96,3 +96,28 @@ export const fetchLeaderboardCall = async (
 
   return response.json();
 };
+
+
+
+export const getMyStats = async (
+  userId : string,
+  seasonId : string
+) => {
+  const response = await fetch(
+    `${BACKEND_API}/api/leaderboard/user-stats/${userId}?seasonId=${seasonId.toString()}`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        // ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    },
+  );
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || 'Failed to fetch leaderboard');
+  }
+
+  return response.json();
+}

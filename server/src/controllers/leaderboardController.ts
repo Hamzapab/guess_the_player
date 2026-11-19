@@ -178,3 +178,68 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
     res.status(500).json({ success: false, message: 'Server error while fetching leaderboard' });
   }
 };
+
+
+
+export const getUserStats = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req.params.userId as string) || (req.query.userId as string);
+    const seasonId = (req.query.seasonId as string) 
+
+    if (!userId) {
+      res.status(400).json({ success: false, message: 'userId is required' });
+      return;
+    }
+
+    // Fetch season + global docs in parallel
+    const [seasonDoc, globalDoc] = await Promise.all([
+      LeaderboardStats.findOne({ userId, seasonId }).lean(),
+      LeaderboardStats.findOne({ userId, seasonId: 'global' }).lean(),
+    ]);
+
+    if (!seasonDoc && !globalDoc) {
+      res.status(404).json({ success: false, message: 'No stats found for this user' });
+      return;
+    }
+
+    const shape = (doc: any) => {
+      if (!doc) return null;
+      return {
+        seasonId: doc.seasonId,
+        username: doc.username || 'Unknown Player',
+        avatar: doc.avatar || '',
+        // lifetime / season totals
+        stats: {
+          points: doc.stats?.points ?? 0,
+          wins: doc.stats?.wins ?? 0,
+          losses: doc.stats?.losses ?? 0,
+          matchesPlayed: doc.stats?.matchesPlayed ?? 0,
+        },
+        // current month bucket (only meaningful if currentMonth matches "now")
+        monthly: {
+          currentMonth: doc.monthly?.currentMonth ?? null,
+          points: doc.monthly?.points ?? 0,
+          wins: doc.monthly?.wins ?? 0,
+          losses: doc.monthly?.losses ?? 0,
+        },
+        // current day bucket (only meaningful if currentDate matches "now")
+        daily: {
+          currentDate: doc.daily?.currentDate ?? null,
+          points: doc.daily?.points ?? 0,
+          wins: doc.daily?.wins ?? 0,
+          losses: doc.daily?.losses ?? 0,
+        },
+      };
+    };
+
+    res.status(200).json({
+      success: true,
+      userId,
+      season: shape(seasonDoc),
+      global: shape(globalDoc),
+    });
+  } catch (error) {
+    console.error('User stats fetch error:', error);
+    res.status(500).json({ success: false, message: 'Server error while fetching user stats' });
+  }
+};

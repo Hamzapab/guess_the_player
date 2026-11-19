@@ -5,7 +5,7 @@ interface UpdateStatsParams {
   userId: string;
   username: string;
   avatar?: string;
-  seasonId: string; 
+  seasonId: string;
   pointsEarned: number;
   won: boolean;
 }
@@ -41,30 +41,83 @@ export const updateUserStats = async ({
   // Update Active Season 
   // Mongoose recall => " Model.findOneAndUpdate(filter, update, options) "
   await LeaderboardStats.findOneAndUpdate(
-    { userId: userId, seasonId: seasonId },
-    {
-      $inc: { 
-        'stats.points': pointsEarned,
-        'stats.wins': winIncrement,
-        'stats.losses': lossIncrement,
-        'stats.matchesPlayed': 1,
-        'monthly.points': pointsEarned,
-        'monthly.wins': winIncrement,
-        'monthly.losses': lossIncrement,
-        'daily.points': pointsEarned,
-        'daily.wins': winIncrement,
-        'daily.losses': lossIncrement,       
-      },
-      $set: {
-        'monthly.currentMonth': currentMonth,
-        'daily.currentDate': currentDate,
-        username,
-        avatar,
-      }
-    },
-    { upsert: true, new: true }
-  );
+    { userId, seasonId },
+    [
+      {
+        $set: {
+          // ---- SEASON (always accumulate) ----
+          'stats.points': { $add: [{ $ifNull: ['$stats.points', 0] }, pointsEarned] },
+          'stats.wins': { $add: [{ $ifNull: ['$stats.wins', 0] }, winIncrement] },
+          'stats.losses': { $add: [{ $ifNull: ['$stats.losses', 0] }, lossIncrement] },
+          'stats.matchesPlayed': { $add: [{ $ifNull: ['$stats.matchesPlayed', 0] }, 1] },
 
+          // ---- MONTHLY (reset when month changed) ----
+          'monthly.points': {
+            $add: [
+              {
+                $cond: [{ $eq: ['$monthly.currentMonth', currentMonth] },
+                { $ifNull: ['$monthly.points', 0] }, 0]
+              },
+              pointsEarned,
+            ],
+          },
+          'monthly.wins': {
+            $add: [
+              {
+                $cond: [{ $eq: ['$monthly.currentMonth', currentMonth] },
+                { $ifNull: ['$monthly.wins', 0] }, 0]
+              },
+              winIncrement,
+            ],
+          },
+          'monthly.losses': {
+            $add: [
+              {
+                $cond: [{ $eq: ['$monthly.currentMonth', currentMonth] },
+                { $ifNull: ['$monthly.losses', 0] }, 0]
+              },
+              lossIncrement,
+            ],
+          },
+          'monthly.currentMonth': currentMonth,
+
+          // ---- DAILY (reset when day changed) ----
+          'daily.points': {
+            $add: [
+              {
+                $cond: [{ $eq: ['$daily.currentDate', currentDate] },
+                { $ifNull: ['$daily.points', 0] }, 0]
+              },
+              pointsEarned,
+            ],
+          },
+          'daily.wins': {
+            $add: [
+              {
+                $cond: [{ $eq: ['$daily.currentDate', currentDate] },
+                { $ifNull: ['$daily.wins', 0] }, 0]
+              },
+              winIncrement,
+            ],
+          },
+          'daily.losses': {
+            $add: [
+              {
+                $cond: [{ $eq: ['$daily.currentDate', currentDate] },
+                { $ifNull: ['$daily.losses', 0] }, 0]
+              },
+              lossIncrement,
+            ],
+          },
+          'daily.currentDate': currentDate,
+
+          username,
+          avatar,
+        },
+      },
+    ],
+    { upsert: true, new: true ,  updatePipeline: true  }
+  );
   // B. Update Global Lifetime Record (Tracks cumulative cross-season stats only)
   await LeaderboardStats.findOneAndUpdate(
     { userId, seasonId: 'global' },

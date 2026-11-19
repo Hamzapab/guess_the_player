@@ -70,7 +70,11 @@
     "defeat": "Défaite",
     "gameOver": "Fin du jeu",
     "lossMessage": "Bonne chance la prochaine fois ! Ton adversaire a deviné correctement ton joueur secret en premier.",
-    "returnHome": "Retour à l'accueil"
+    "returnHome": "Retour à l'accueil",
+    "pointsLost": "Points perdus",
+    "pointsEarned": "Points gagnés",
+    "totalPoints": "Total des points",
+    "seasonPoints": "Points de la saison"
   },
   "gameCancelled": {
     "badge": "Match annulé",

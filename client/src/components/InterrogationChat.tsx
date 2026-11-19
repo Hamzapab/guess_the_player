@@ -3,6 +3,7 @@ import { CheckCircle, XCircle, Mic, Send, ThumbsUp , ThumbsDown , Target} from '
 import { useGameStore } from '../store/useGameStore';
 import { useUser } from "@clerk/clerk-react";
 import { submitQuestion, submitAnswer } from '../store/gameActions';
+import { useTranslation } from 'react-i18next';
 
 
 
@@ -13,6 +14,16 @@ import { submitQuestion, submitAnswer } from '../store/gameActions';
 export const InterrogationChat: React.FC = () => {
   const [questionText, setQuestionText] = useState('');
   const [isListening, setIsListening] = useState(false);
+  
+  const { i18n } = useTranslation();
+
+  const baseLang = (i18n.language || 'en').split('-')[0];
+  
+  const langMap: Record<string, string> = {
+    en: 'en-US',
+    fr: 'fr-FR',
+    ar: 'ar-SA',
+  };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognitionRef = useRef<any>(null);
   const baseTextRef = useRef('');
@@ -29,7 +40,7 @@ export const InterrogationChat: React.FC = () => {
     if (!SpeechRecognitionAPI) return;
 
     const recognition = new SpeechRecognitionAPI();
-    recognition.lang = 'en-US';
+    recognition.lang = langMap[baseLang] || 'en-US';
     recognition.interimResults = true; // live text while the user is still talking
     recognition.continuous = false;    // stops by itself after a pause
 
