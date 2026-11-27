@@ -1,9 +1,11 @@
 import { useGameStore } from '../store/useGameStore';
 import { useUser } from '@clerk/clerk-react';
 import { HelpCircle, Clock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 
 export const OpponentCard = () => {
+  const { t } = useTranslation();
   const players = useGameStore((state) => state.players);
   const isOpponentOff = useGameStore((state) => state.isOpponentDisconnected);
   const secondsLeft = useGameStore((state) => state.secondsLeft);
@@ -30,7 +32,7 @@ export const OpponentCard = () => {
             <div className='w-9 h-9 overflow-hidden rounded-full'>
               <img
                 src={opponentImageUrl}
-                alt="Opponent Profile"
+                alt={t("ui.opponentProfile")}
               />
             </div>
             <span
@@ -45,7 +47,7 @@ export const OpponentCard = () => {
               className={`text-xs ${isActive ? "text-emerald-400" : "text-neutral-500"
                 }`}
             >
-              {isActive ? "Online" : "Offline"}
+              {isActive ? t("ui.online") : t("ui.offline")}
             </span>
           </div>
         </div>
@@ -77,7 +79,7 @@ export const OpponentCard = () => {
               className={`text-xs font-semibold tabular-nums w-7 text-right transition-colors duration-300 ${secondsLeft <= 10 ? "text-red-400" : "text-[#92A4C9]"
                 }`}
             >
-              {secondsLeft}s
+              {secondsLeft}{t("ui.secondsAbbr")}
             </span>
           </div>
         )}
@@ -109,7 +111,7 @@ export const OpponentCard = () => {
         </div>
       </div>
       <p className='text-[#94A3B8] text-sm max-w-80 mt-6'>
-        Find out who this player is!
+        {t("ui.findOutPlayer")}
       </p>
     </div>
   );

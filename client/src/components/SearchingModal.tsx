@@ -29,10 +29,10 @@ export const SearchingModal: React.FC<SearchingModalProps> = ({ onCancel }) => {
         </div>
 
         <h2 className="text-2xl font-black text-white uppercase italic tracking-wide mb-2">
-          {t("home.searching") || "Searching for open game..."}
+          {t("home.searching")}
         </h2>
         <p className="text-slate-400 text-sm mb-8">
-          Looking for an available opponent near your skill level.
+          {t("home.searchingDescription")}
         </p>
 
         {/* Cancel Button */}
@@ -41,7 +41,7 @@ export const SearchingModal: React.FC<SearchingModalProps> = ({ onCancel }) => {
           className="w-full py-3.5 cursor-pointer px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 hover:border-slate-500 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all group"
         >
           <X size={18} className="text-slate-400 group-hover:text-white transition-colors" />
-          <span>{t("home.cancel") || "Cancel Search"}</span>
+          <span>{t("home.cancel")}</span>
         </button>
       </div>
     </div>

@@ -31,7 +31,7 @@ export const GameRoomHeader = () => {
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-blue-600/20">
-            <img src={logo} alt="logo" />
+            <img src={logo} alt={t("header.title")} />
           </div>
 
           <div>
@@ -51,7 +51,7 @@ export const GameRoomHeader = () => {
         className="flex items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-white transition-colors py-2 px-3 rounded-lg hover:bg-slate-800/40 group"
       >
         <LogOut size={18} className="text-slate-400 group-hover:text-white transition-colors" />
-        <span>Quit Game</span>
+        <span>{t("quit.quitGame")}</span>
       </button>
        {leaveState && (
         <ConfirmQuitModal

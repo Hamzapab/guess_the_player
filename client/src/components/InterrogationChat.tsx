@@ -15,7 +15,7 @@ export const InterrogationChat: React.FC = () => {
   const [questionText, setQuestionText] = useState('');
   const [isListening, setIsListening] = useState(false);
   
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
 
   const baseLang = (i18n.language || 'en').split('-')[0];
   
@@ -103,13 +103,13 @@ export const InterrogationChat: React.FC = () => {
       <div className="flex-1 p-4 overflow-y-auto flex flex-col gap-3 scroll-y">
         {history.length === 0 ? (
           <div className="h-full flex items-center justify-center text-gray-500 italic">
-            The interrogation begins now. Ask the first question!
+            {t("chat.emptyHistory")}
           </div>
         ) : (
           history.map((item) => {
             const isMe = item.playerId === localUserId;
             const playerInfo = isMe
-              ? { imageUrl: user?.imageUrl, name: user?.username ?? 'You' }
+              ? { imageUrl: user?.imageUrl, name: user?.username ?? t("ui.you") }
               : players[item.playerId];
 
             return (
@@ -143,7 +143,7 @@ export const InterrogationChat: React.FC = () => {
                   >
                     {item.action === 'question' && item.details.text}
                     {item.action === 'question_timed' && (
-                      "Turn passed (timeout) "
+                      t("chat.turnTimedOut")
                     )}
                     {item.action === 'final_guess' && (
                       <div className='flex items-center gap-2'>
@@ -181,7 +181,9 @@ export const InterrogationChat: React.FC = () => {
                     ) : item.details.answer === 'no' ? (
                       <XCircle className="w-3.5 h-3.5" />
                     ) : null}
-                    Answer: {item.details?.answer?.toUpperCase()}
+                    {t("chat.answer", {
+                      answer: item.details?.answer === 'yes' ? t("ui.yes") : t("ui.no"),
+                    })}
                   </span>
                   </div>
                 )}
@@ -201,14 +203,14 @@ export const InterrogationChat: React.FC = () => {
               type="text"
               value={questionText}
               onChange={(e) => setQuestionText(e.target.value)}
-              placeholder="e.g., Does he play in the Premier League?"
+              placeholder={t("chat.questionPlaceholder")}
               className="flex-1 bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500 transition-colors"
             />
             {isSpeechSupported && (
               <button
                 type="button" // without this it would submit the form
                 onClick={isListening ? stopListening : startListening}
-                aria-label={isListening ? 'Stop dictation' : 'Start dictation'}
+                aria-label={isListening ? t("chat.stopDictation") : t("chat.startDictation")}
                 aria-pressed={isListening}
                 className={`flex items-center justify-center px-3 rounded-lg border transition-colors ${isListening
                   ? 'bg-red-600 border-red-500 text-white animate-pulse'
@@ -222,7 +224,7 @@ export const InterrogationChat: React.FC = () => {
             <button
               type="submit"
               disabled={!questionText.trim()}
-              aria-label="Send question"
+              aria-label={t("chat.sendQuestion")}
               className="flex items-center justify-center bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white px-3 rounded-lg transition-colors"
             >
               <Send size={18} />
@@ -233,7 +235,7 @@ export const InterrogationChat: React.FC = () => {
         {/* Scenario B: I asked & waiting for response */}
         {isMyTurn && isPending && (
           <div className="text-center text-gray-400 py-2 animate-pulse">
-            Waiting for opponent to answer...
+            {t("chat.waitingForAnswer")}
           </div>
         )}
 
@@ -244,6 +246,7 @@ export const InterrogationChat: React.FC = () => {
             <div className="flex gap-4 w-full">
               <button
                 onClick={() => submitAnswer('yes')}
+                aria-label={t("ui.yes")}
                 className="h-9 flex-1 flex items-center justify-center bg-green-900/20 border border-green-500 text-green-400 font-bold
                 py-2 rounded-lg shadow-[0px_0_9px_rgba(34,197,94,0.6),0px_0_18px_rgba(34,197,94,0.3)]  transition-all duration-200 hover:bg-green-500/10 hover:text-green-300
                 hover:shadow-[0_0_12px_rgba(34,197,94,0.8),0_0_24px_rgba(34,197,94,0.4)]
@@ -253,6 +256,7 @@ export const InterrogationChat: React.FC = () => {
               </button>
               <button
                 onClick={() => submitAnswer('no')}
+                aria-label={t("ui.no")}
                 className="h-9 flex-1 flex items-center justify-center bg-green-900/20 border border-red-500 text-red-400 font-bold
                 py-3 rounded-lg shadow-[0px_0_9px_rgba(239,68,68,0.6),0px_0_18px_rgba(239,68,68,0.3)]  transition-all duration-200 hover:bg-green-500/10 hover:text-red-300
                 hover:shadow-[0_0_12px_rgba(239,68,68,0.8),0_0_24px_rgba(239,68,68,0.4)]
@@ -267,7 +271,7 @@ export const InterrogationChat: React.FC = () => {
         {/* Scenario D: Opponent's turn*/}
         {!isMyTurn && !isPending && (
           <div className="text-center text-gray-500 py-2">
-            Opponent is thinking...
+            {t("chat.opponentThinking")}
           </div>
         )}
 

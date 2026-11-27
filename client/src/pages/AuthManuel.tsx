@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import { useTranslation } from 'react-i18next';
 
 const BACKEND_API = import.meta.env.VITE_BACKEND_API
 
@@ -13,6 +14,7 @@ const AuthManuel = () => {
   
   const navigate = useNavigate();
   const login = useAuthStore((state) => state.login);
+  const { t } = useTranslation();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,7 +36,7 @@ const AuthManuel = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Authentication failed');
+        throw new Error(data.message || t("authManual.authenticationFailed"));
       }
 
       // Assuming the API returns { user, token }
@@ -49,7 +51,7 @@ const AuthManuel = () => {
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
       <div className="bg-white p-8 rounded shadow-md w-full max-w-md">
         <h1 className="text-3xl font-bold mb-6 text-center">
-          {isLogin ? 'Login' : 'Sign Up'}
+          {isLogin ? t("authManual.login") : t("authManual.signUp")}
         </h1>
         
         {error && (
@@ -62,7 +64,7 @@ const AuthManuel = () => {
           {!isLogin && (
             <div>
               <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="username">
-                Username
+                {t("authManual.username")}
               </label>
               <input
                 id="username"
@@ -77,7 +79,7 @@ const AuthManuel = () => {
           
           <div>
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">
-              Email
+              {t("authManual.email")}
             </label>
             <input
               id="email"
@@ -91,7 +93,7 @@ const AuthManuel = () => {
 
           <div>
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
-              Password
+              {t("authManual.password")}
             </label>
             <input
               id="password"
@@ -107,7 +109,7 @@ const AuthManuel = () => {
             type="submit"
             className="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-150 cursor-pointer"
           >
-            {isLogin ? 'Login' : 'Sign Up'}
+            {isLogin ? t("authManual.login") : t("authManual.signUp")}
           </button>
         </form>
 
@@ -116,7 +118,7 @@ const AuthManuel = () => {
             onClick={() => setIsLogin(!isLogin)}
             className="text-blue-500 hover:text-blue-800 text-sm"
           >
-            {isLogin ? "Don't have an account? Sign Up" : 'Already have an account? Login'}
+            {isLogin ? t("authManual.noAccount") : t("authManual.haveAccount")}
           </button>
         </div>
       </div>

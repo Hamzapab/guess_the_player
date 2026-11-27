@@ -3,8 +3,10 @@ import { useSocketStore } from '../store/socketStore';
 import { useUser } from '@clerk/clerk-react';
 import { User, Shield, Trophy, Clock } from "lucide-react";
 import { capitalizeName } from '../utils/capitalizeName';
+import { useTranslation } from 'react-i18next';
 
 export const TargetCard = () => {
+  const { t } = useTranslation();
   const myTargetCard = useGameStore((state) => state.myTargetCard);
   const secondsLeft = useGameStore((state) => state.secondsLeft);
   const isAskingPhase = useGameStore((state) => state.isAskingPhase);
@@ -26,7 +28,7 @@ export const TargetCard = () => {
   if (!myTargetCard) {
     return (
       <div className="bg-gray-800 border border-gray-700 rounded-xl p-6 text-center text-gray-500 animate-pulse">
-        Loading your secret identity...
+        {t("ui.loadingSecretIdentity")}
       </div>
     );
   }
@@ -39,7 +41,7 @@ export const TargetCard = () => {
             <div className='w-9 h-9 overflow-hidden rounded-full'>
               <img
                 src={user?.imageUrl}
-                alt="Profile"
+                alt={t("ui.profileImage")}
               />
             </div>
             <span
@@ -49,12 +51,12 @@ export const TargetCard = () => {
           </div>
 
           <div className='flex flex-col text-start'>
-            <span className="text-white text-sm font-medium">You</span>
+            <span className="text-white text-sm font-medium">{t("ui.you")}</span>
             <span
               className={`text-xs ${isActive ? "text-emerald-400" : "text-neutral-500"
                 }`}
             >
-              {isActive ? "Online" : "Offline"}
+              {isActive ? t("ui.online") : t("ui.offline")}
             </span>
           </div>
         </div>
@@ -62,7 +64,7 @@ export const TargetCard = () => {
           ? "bg-[rgba(34,197,94,0.1)] text-[#22C55E]"
           : "bg-[rgba(107,114,128,0.1)] text-[#6B7280]"
           }`}>
-          {isMyTurn ? "Turn Active" : "Opponent's turn"}
+          {isMyTurn ? t("ui.turnActive") : t("ui.opponentsTurn")}
         </div>
       </div>
 
@@ -89,7 +91,7 @@ export const TargetCard = () => {
               className={`text-xs font-semibold tabular-nums w-7 text-right transition-colors duration-300 ${secondsLeft <= 10 ? "text-red-400" : "text-[#92A4C9]"
                 }`}
             >
-              {secondsLeft}s
+              {secondsLeft}{t("ui.secondsAbbr")}
             </span>
           </div>
         )}
@@ -116,22 +118,20 @@ export const TargetCard = () => {
           <h2 className="text-white text-xl font-bold leading-tight mb-2">{capitalizeName(myTargetCard.name)}</h2>
           <div className="flex items-center gap-1.5 mt-1 text-white/60 text-xs">
             <Shield className="w-3.5 h-3.5" />
-            <span>
-              {myTargetCard.club} &middot; {myTargetCard.nationality}
-            </span>
+            <span>{myTargetCard.club} &middot; {myTargetCard.nationality}</span>
           </div>
           <div className="text-white/60  text-xs text-start flex mt-1">
             <Trophy className="w-3.5 h-3.5 me-2 text-amber-300" />
-            <span> League: {myTargetCard.league}</span>
+            <span>{t("ui.league")}: {myTargetCard.league}</span>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 px-4 py-4 mt-2">
-          <Stat label="POS" value={myTargetCard.position} />
-          <Stat label="AGE" value={myTargetCard.age} />
+          <Stat label={t("ui.position")} value={myTargetCard.position} />
+          <Stat label={t("ui.age")} value={myTargetCard.age} />
         </div>
       </div>
       <p className='text-[#94A3B8] text-sm max-w-80 mt-4'>
-        Your opponent is trying to guess this player. Keep your answers accurate!
+        {t("target.opponentGuessing")}
       </p>
     </div>
   );

@@ -1,9 +1,10 @@
 import { useNavigate } from 'react-router-dom';
 import { Circle, X, HelpCircle, AlertTriangle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export const Footer = () => {
    const navigate = useNavigate();
-  
+   const { t } = useTranslation();
 
 
   return (
@@ -17,7 +18,7 @@ export const Footer = () => {
               PitchGuess FC
             </span>
             <p className="text-xs text-slate-500 mt-1">
-              © {new Date().getFullYear()} All rights reserved. Not affiliated with FIFA.
+              © {new Date().getFullYear()} {t("footer.copyright")}
             </p>
           </div>
 
@@ -27,11 +28,11 @@ export const Footer = () => {
             onClick={() => navigate("/how-to-play")}
             >
               <HelpCircle size={16} />
-              <span>How to Play</span>
+              <span>{t("footer.howToPlay")}</span>
             </button>
             <button className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
               <AlertTriangle size={16} />
-              <span>Report Bug</span>
+              <span>{t("footer.reportBug")}</span>
             </button>
             <div className="h-4 w-px bg-slate-700 hidden sm:block"></div>
             <a href="#" className="hover:text-cyan-400 transition-colors">

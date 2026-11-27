@@ -22,7 +22,7 @@ const HeroPage = () => {
         <p className="text-[#92A4C9] mb-5 font-light">
           {t("hero.description")}
         </p>
-        <img className="w-80 mx-auto md:mx-0" src={lovedbyfan} alt="loved by fan" />
+        <img className="w-80 mx-auto md:mx-0" src={lovedbyfan} alt={t("hero.fansAlt")} />
       </div>
     </div>
   )

@@ -3,12 +3,13 @@
     "title": "خمن اللاعب",
     "leaderboard": "لوحة الصدارة",
     "guest": "العب كضيف",
-    "home" : "Home"
+    "home" : "الرئيسية"
   },
   "hero": {
     "testYour": "اختبر",
     "footballIQ": "ذكاءك الكروي",
-    "description": "انضم إلى آلاف المشجعين في لعبة التخمين النهائية. تحدَّ أصدقاءك في الوقت الحقيقي"
+    "description": "انضم إلى آلاف المشجعين في لعبة التخمين النهائية. تحدَّ أصدقاءك في الوقت الحقيقي",
+    "fansAlt": "مشجعون يحتفلون بكرة القدم"
   },
   "auth": {
     "noAccount": "ليس لديك حساب؟",
@@ -31,7 +32,7 @@
     "live": "مباشر",
     "automatedMatchmaking": "مطابقة تلقائية",
     "playersOnline": "لاعب متصل",
-    "wait": "انتظار ~5 ثوانٍ",
+    "wait": "انتظار (حوالي ٥ ثوانٍ)",
     "quickMatchDescription": "انضم إلى غرفة مفتوحة موجودة وتنافس مع لاعبين من جميع أنحاء العالم دون أي إعداد.",
     "findMatch": "ابحث عن مباراة",
     "searching": "جارٍ البحث عن لعبة مفتوحة...",
@@ -80,5 +81,123 @@
     "badge": "تم إلغاء المباراة",
     "title": "لم يتم العثور على خصم",
     "message": "تم إلغاء المباراة لأنه لم ينضم أحد إلى الغرفة. يرجى المحاولة مرة أخرى لاحقًا."
+  },
+  "ui": {
+    "you": "أنت",
+    "guest": "ضيف",
+    "user": "مستخدم",
+    "userAvatar": "الصورة الرمزية للمستخدم",
+    "profileImage": "الملف الشخصي",
+    "opponentProfile": "الملف الشخصي للخصم",
+    "online": "متصل",
+    "offline": "غير متصل",
+    "yourTurn": "دورك",
+    "opponentsTurn": "دور الخصم",
+    "turnActive": "الدور نشط",
+    "loadingSecretIdentity": "جارٍ تحميل هويتك السرية...",
+    "league": "الدوري",
+    "position": "المركز",
+    "age": "العمر",
+    "shirtNumber": "الرقم",
+    "roomNotFound": "لم يتم العثور على الغرفة",
+    "roomFinished": "انتهت المباراة",
+    "allWorldwide": "الكل (حول العالم)",
+    "roomCodeExample": "مثال: 8X2A",
+    "connected": "متصل",
+    "disconnected": "غير متصل",
+    "findOutPlayer": "اكتشف من هو هذا اللاعب!",
+    "pointsAbbr": "نقطة",
+    "winsAbbr": "ف",
+    "lossesAbbr": "خ",
+    "first": "الأول",
+    "second": "الثاني",
+    "third": "الثالث",
+    "secondsAbbr": "ث",
+    "yourPlayerCard": "بطاقة لاعبك",
+    "yes": "نعم",
+    "no": "لا",
+    "close": "إغلاق",
+    "unknownPlayer": "لاعب غير معروف"
+  },
+  "footer": {
+    "copyright": "جميع الحقوق محفوظة. لسنا تابعين للفيفا.",
+    "howToPlay": "كيفية اللعب",
+    "reportBug": "الإبلاغ عن خطأ"
+  },
+  "quit": {
+    "title": "هل تريد مغادرة المباراة؟",
+    "message": "إذا غادرت الآن، ستنسحب من المباراة وسيفوز خصمك.",
+    "stay": "البقاء",
+    "leave": "مغادرة",
+    "quitGame": "إنهاء المباراة"
+  },
+  "chat": {
+    "emptyHistory": "يبدأ الاستجواب الآن. اطرح السؤال الأول!",
+    "turnTimedOut": "تم تجاوز الدور (انتهى الوقت)",
+    "answer": "الإجابة: {{answer}}",
+    "questionPlaceholder": "مثال: هل يلعب في الدوري الإنجليزي الممتاز؟",
+    "stopDictation": "إيقاف الإملاء",
+    "startDictation": "بدء الإملاء",
+    "sendQuestion": "إرسال السؤال",
+    "waitingForAnswer": "في انتظار إجابة الخصم...",
+    "opponentThinking": "الخصم يفكر..."
+  },
+  "sniper": {
+    "title": "التخمين النهائي",
+    "remainingLives": "الأرواح المتبقية: {{count}}",
+    "description": "هل تعتقد أنك تعرف اللاعب الذي اختاره خصمك؟ ابحث عنه في القائمة وثبّت تخمينك.",
+    "confirmGuess": "هل أنت متأكد من اختيار {{player}}؟ التخمين الخاطئ سيكلفك حياة واحدة!",
+    "playerPlaceholder": "اكتب اسم اللاعب...",
+    "fireGuess": "تأكيد التخمين النهائي",
+    "locked": "مغلق حتى يحين دورك للهجوم.",
+    "searchError": "تعذر تحميل اللاعبين."
+  },
+  "target": {
+    "opponentGuessing": "يحاول خصمك تخمين هذا اللاعب. احرص على دقة إجاباتك!"
+  },
+  "leaderboard": {
+    "seasonStartingSoon": "الموسم يبدأ قريبًا",
+    "warmingUp": "لوحة الصدارة تستعد",
+    "noRankedPlayers": "لا يوجد لاعبون مصنفون بعد — كن من أوائل من يصلون إلى القمة. اربح مبارياتك وسيظهر اسمك هنا.",
+    "winToTop": "اربح لتصل إلى قمة القائمة.",
+    "globalRankings": "التصنيفات العالمية",
+    "seasonDescription": "شاهد من يهيمن على الملعب هذا الموسم.",
+    "seasonActive": "الموسم الأول (نشط)",
+    "lifetimeGlobal": "التصنيف العام",
+    "live": "مباشر",
+    "searchPlayers": "ابحث عن لاعبين",
+    "searchPlaceholder": "ابحث عن أصدقاء أو منافسين...",
+    "timePeriod": "الفترة الزمنية",
+    "topThree": "أفضل ثلاثة لاعبين",
+    "player": "اللاعب",
+    "points": "النقاط",
+    "wins": "الانتصارات",
+    "losses": "الهزائم",
+    "winRatio": "نسبة الفوز",
+    "yourStanding": "... وترتيبك الحالي ...",
+    "noSearchMatches": "لا يوجد لاعب يطابق \"{{query}}\".",
+    "noPlayersForPeriod": "لم يتم العثور على لاعبين لهذه الفترة حتى الآن.",
+    "daily": "يومي",
+    "monthly": "شهري",
+    "allTime": "منذ البداية",
+    "failedToLoad": "تعذر تحميل بيانات لوحة الصدارة.",
+    "networkError": "خطأ في الشبكة. يرجى المحاولة مرة أخرى لاحقًا."
+  },
+  "authManual": {
+    "login": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "username": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "authenticationFailed": "فشل التحقق من الهوية",
+    "noAccount": "ليس لديك حساب؟ أنشئ حسابًا",
+    "haveAccount": "لديك حساب بالفعل؟ سجّل الدخول"
+  },
+  "game": {
+    "roomTitle": "غرفة المباراة: {{id}}",
+    "interfacePlaceholder": "سيتم تنفيذ واجهة اللعبة هنا.",
+    "createFailed": "تعذر إنشاء المباراة",
+    "connecting": "جارٍ الاتصال بخادم اللعبة...",
+    "checkingRoom": "جارٍ التحقق من الغرفة…"
   }
 }

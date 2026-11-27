@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useSocketStore } from '../store/socketStore';
 import { useGameStore } from '../store/useGameStore';
 import {toast } from 'react-hot-toast'; 
+import { useTranslation } from 'react-i18next';
 
 const TURN_DURATION = 40;
 
@@ -9,6 +10,7 @@ export const useGameEngine = () => {
   // 1. Grab the active socket and the state updater function
   const socket = useSocketStore((state) => state.socket);
   const setRoomState = useGameStore((state) => state.setRoomState);
+  const { t } = useTranslation();
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -102,7 +104,7 @@ export const useGameEngine = () => {
 
       // Special alert for abandonment
       if (data.reason === 'opponent_abandoned') {
-        toast.success("You won! Your opponent abandoned the match."); 
+        toast.success(t("gameOver.quitWin"));
       }
     });
 
@@ -148,6 +150,6 @@ export const useGameEngine = () => {
       socket.off('opponent_disconnected');
       socket.off('opponent_reconnected');
     };
-  }, [socket, setRoomState]); 
+  }, [socket, setRoomState, t]);
 };
 

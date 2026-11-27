@@ -99,7 +99,7 @@ export const QuickMatchCard: React.FC<QuickMatchCard> = ({
               <Users className="text-cyan-400" size={14} />
               <span className="font-bold">{onlineCount}</span> {t("home.playersOnline")}
             </span>
-            <span className="text-cyan-400 font-mono font-bold text-sm">~5s {t("home.wait")}</span>
+            <span className="text-cyan-400 font-mono font-bold text-sm">{t("home.wait")}</span>
           </div>
           {/* <p className="text-slate-400 text-sm leading-relaxed">
             {t("home.quickMatchDescription")}

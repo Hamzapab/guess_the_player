@@ -57,11 +57,11 @@ const Home = () => {
       navigate(`/game/${roomId}`);
     } catch (err: unknown) {
       if (err instanceof Error) {
-        setError(err.message);
+        setError(err.message === 'Failed to create game' ? t("game.createFailed") : err.message);
       } else if (typeof err === 'string') {
         setError(err);
       } else {
-        setError('Failed to create game');
+        setError(t("game.createFailed"));
       }
     } finally {
       setIsCreating(false);
@@ -77,7 +77,7 @@ const Home = () => {
       console.log(roomFound)
 
        if(roomFound === "Finished"){
-        toast.error("Room Finished")
+        toast.error(t("ui.roomFinished"))
         return 
       }
     
@@ -86,7 +86,7 @@ const Home = () => {
         return
       }
 
-      toast.error("Room Not Found")
+      toast.error(t("ui.roomNotFound"))
 
     }catch(err){
       console.log(err)
@@ -95,7 +95,7 @@ const Home = () => {
   };
 
 
-  const username = user?.username || "Guest";
+  const username = user?.username || t("ui.guest");
 
   return (
     <div id='home' className='min-h-screen  flex-col'>
@@ -146,7 +146,7 @@ const Home = () => {
                       onChange={(e) => setLanguage(e.target.value as 'en' | 'fr' | 'ar')}
                       className="w-full px-4 py-2 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-white appearance-none cursor-pointer hover:border-slate-600 transition-colors"
                     >
-                      <option value="en">All ( Worldwide )</option>
+                      <option value="en">{t("ui.allWorldwide")}</option>
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
                       ▼
@@ -177,7 +177,7 @@ const Home = () => {
                   <label className="block text-xs font-medium text-slate-400 mb-2">{t("home.enterRoomCode")}</label>
                   <input
                     type="text"
-                    placeholder="e.g. 8X2A"
+                    placeholder={t("ui.roomCodeExample")}
                     value={roomCode}
                     onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
                     onKeyDown={(e) => e.key === 'Enter' && handleJoinGame()}

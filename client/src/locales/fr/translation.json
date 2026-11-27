@@ -3,12 +3,13 @@
     "title": "Devine le Joueur",
     "leaderboard": "Classement",
     "guest": "Jouer en invité",
-    "home" : "Home"
+    "home" : "Accueil"
   },
   "hero": {
     "testYour": "Teste ton",
     "footballIQ": "Q.I. Football",
-    "description": "Rejoins des milliers de fans dans le jeu de devinettes ultime. Défie tes amis en temps réel"
+    "description": "Rejoins des milliers de fans dans le jeu de devinettes ultime. Défie tes amis en temps réel",
+    "fansAlt": "Des supporters célébrant le football"
   },
   "auth": {
     "noAccount": "Tu n’as pas de compte ?",
@@ -31,7 +32,7 @@
     "live": "En Direct",
     "automatedMatchmaking": "APPAIRAGE AUTOMATIQUE",
     "playersOnline": "Joueurs en Ligne",
-    "wait": "~5s d'attente",
+    "wait": "En attente (~5 s)",
     "quickMatchDescription": "Rejoignez une salle ouverte existante et affrontez des joueurs du monde entier sans aucune configuration.",
     "findMatch": "Trouver une Partie",
     "searching": "RECHERCHE D'UNE PARTIE OUVERTE...",
@@ -80,5 +81,123 @@
     "badge": "Match annulé",
     "title": "Aucun adversaire trouvé",
     "message": "Le match a été annulé car personne n'a rejoint la salle. Veuillez réessayer plus tard."
+  },
+  "ui": {
+    "you": "Vous",
+    "guest": "Invité",
+    "user": "Utilisateur",
+    "userAvatar": "Avatar de l'utilisateur",
+    "profileImage": "Profil",
+    "opponentProfile": "Profil de l'adversaire",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "yourTurn": "À votre tour",
+    "opponentsTurn": "Tour de l'adversaire",
+    "turnActive": "Tour actif",
+    "loadingSecretIdentity": "Chargement de votre identité secrète...",
+    "league": "Ligue",
+    "position": "Poste",
+    "age": "Âge",
+    "shirtNumber": "Numéro",
+    "roomNotFound": "Salle introuvable",
+    "roomFinished": "La partie est terminée",
+    "allWorldwide": "Tous (monde entier)",
+    "roomCodeExample": "Ex. : 8X2A",
+    "connected": "Connecté",
+    "disconnected": "Déconnecté",
+    "findOutPlayer": "Découvrez qui est ce joueur !",
+    "pointsAbbr": "pts",
+    "winsAbbr": "V",
+    "lossesAbbr": "D",
+    "first": "1er",
+    "second": "2e",
+    "third": "3e",
+    "secondsAbbr": "s",
+    "yourPlayerCard": "Votre carte joueur",
+    "yes": "Oui",
+    "no": "Non",
+    "close": "Fermer",
+    "unknownPlayer": "Joueur inconnu"
+  },
+  "footer": {
+    "copyright": "Tous droits réservés. Non affilié à la FIFA.",
+    "howToPlay": "Comment jouer",
+    "reportBug": "Signaler un bug"
+  },
+  "quit": {
+    "title": "Quitter la partie ?",
+    "message": "Si vous partez maintenant, vous abandonnerez le match et votre adversaire gagnera.",
+    "stay": "Rester",
+    "leave": "Quitter",
+    "quitGame": "Quitter la partie"
+  },
+  "chat": {
+    "emptyHistory": "L'interrogatoire commence. Posez la première question !",
+    "turnTimedOut": "Tour passé (délai écoulé)",
+    "answer": "Réponse : {{answer}}",
+    "questionPlaceholder": "Ex. : Joue-t-il en Premier League ?",
+    "stopDictation": "Arrêter la dictée",
+    "startDictation": "Commencer la dictée",
+    "sendQuestion": "Envoyer la question",
+    "waitingForAnswer": "En attente de la réponse de l'adversaire...",
+    "opponentThinking": "L'adversaire réfléchit..."
+  },
+  "sniper": {
+    "title": "Supposition finale",
+    "remainingLives": "{{count}} vies restantes",
+    "description": "Vous pensez savoir qui est son joueur ? Recherchez-le dans la liste et validez votre choix.",
+    "confirmGuess": "Voulez-vous vraiment choisir {{player}} ? Une mauvaise réponse vous coûtera 1 vie !",
+    "playerPlaceholder": "Saisissez le nom d'un joueur...",
+    "fireGuess": "Valider la supposition finale",
+    "locked": "Verrouillé jusqu'à votre tour d'attaque.",
+    "searchError": "Impossible de charger les joueurs."
+  },
+  "target": {
+    "opponentGuessing": "Votre adversaire essaie de deviner ce joueur. Répondez avec précision !"
+  },
+  "leaderboard": {
+    "seasonStartingSoon": "La saison commence bientôt",
+    "warmingUp": "Le classement se prépare",
+    "noRankedPlayers": "Aucun joueur classé pour le moment — soyez parmi les premiers à atteindre le sommet. Gagnez vos matchs et votre nom apparaîtra ici.",
+    "winToTop": "Gagnez pour atteindre le sommet du classement.",
+    "globalRankings": "Classement mondial",
+    "seasonDescription": "Découvrez qui domine le terrain cette saison.",
+    "seasonActive": "Saison 1 (en cours)",
+    "lifetimeGlobal": "Classement général",
+    "live": "EN DIRECT",
+    "searchPlayers": "Rechercher des joueurs",
+    "searchPlaceholder": "Rechercher des amis ou des rivaux...",
+    "timePeriod": "Période",
+    "topThree": "Les trois meilleurs joueurs",
+    "player": "Joueur",
+    "points": "Points",
+    "wins": "Victoires",
+    "losses": "Défaites",
+    "winRatio": "Taux de victoire",
+    "yourStanding": "... et votre classement actuel ...",
+    "noSearchMatches": "Aucun joueur ne correspond à « {{query}} ».",
+    "noPlayersForPeriod": "Aucun joueur trouvé pour cette période.",
+    "daily": "Jour",
+    "monthly": "Mois",
+    "allTime": "Depuis toujours",
+    "failedToLoad": "Impossible de charger les données du classement.",
+    "networkError": "Erreur réseau. Veuillez réessayer plus tard."
+  },
+  "authManual": {
+    "login": "Connexion",
+    "signUp": "S'inscrire",
+    "username": "Nom d'utilisateur",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "authenticationFailed": "Échec de l'authentification",
+    "noAccount": "Pas encore de compte ? Inscrivez-vous",
+    "haveAccount": "Vous avez déjà un compte ? Connectez-vous"
+  },
+  "game": {
+    "roomTitle": "Salle de jeu : {{id}}",
+    "interfacePlaceholder": "L'interface de jeu sera bientôt disponible.",
+    "createFailed": "Impossible de créer la partie",
+    "connecting": "Connexion au serveur de jeu...",
+    "checkingRoom": "Vérification de la salle…"
   }
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Shield, Trophy, User, X } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 interface PlayerCardProps {
   myTargetCard: {
@@ -22,6 +23,7 @@ const Stat: React.FC<{ label: string; value: string | number }> = ({ label, valu
 );
 
 const PlayerCard: React.FC<PlayerCardProps> = ({ myTargetCard }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -65,7 +67,7 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ myTargetCard }) => {
             {myTargetCard.name}
           </span>
         </div>
-        <div className="text-white">Your Player Card</div>
+        <div className="text-white">{t("ui.yourPlayerCard")}</div>
       </button>
 
       {/* Overlay */}
@@ -92,7 +94,7 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ myTargetCard }) => {
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              aria-label="Close"
+              aria-label={t("ui.close")}
               className="absolute top-3 right-3 z-10 text-white bg-white/20 hover:bg-white/30 rounded-full p-1.5"
             >
               <X className="w-4 h-4" />
@@ -108,13 +110,13 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ myTargetCard }) => {
               </div>
               <div className="flex items-center gap-2 text-white/70 text-sm mb-4">
                 <Trophy className="w-4 h-4 shrink-0" />
-                <span>League: {myTargetCard.league}</span>
+                <span>{t("ui.league")}: {myTargetCard.league}</span>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
-                <Stat label="POS" value={myTargetCard.position} />
-                <Stat label="AGE" value={myTargetCard.age} />
-                <Stat label="NO." value={myTargetCard.shirtNum} />
+                <Stat label={t("ui.position")} value={myTargetCard.position} />
+                <Stat label={t("ui.age")} value={myTargetCard.age} />
+                <Stat label={t("ui.shirtNumber")} value={myTargetCard.shirtNum} />
               </div>
             </div>
           </div>

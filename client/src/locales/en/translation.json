@@ -8,7 +8,8 @@
   "hero": {
     "testYour": "Test Your",
     "footballIQ": "Football IQ",
-    "description": "Join thousands of fans in the ultimate guessing game. Challenge your friends in real-time"
+    "description": "Join thousands of fans in the ultimate guessing game. Challenge your friends in real-time",
+    "fansAlt": "Fans celebrating football"
   },
   "auth": {
     "noAccount": "Don't have an account?",
@@ -31,7 +32,7 @@
     "live": "Live",
     "automatedMatchmaking": "Automated Matchmaking",
     "playersOnline": "Players Online",
-    "wait": "wait",
+    "wait": "Waiting ~5s",
     "quickMatchDescription": "Join an existing open room and battle players globally with zero setup required.",
     "findMatch": "Find Match",
     "searching": "SEARCHING FOR OPEN GAME...",
@@ -80,5 +81,123 @@
     "badge": "Match Cancelled",
     "title": "No Opponent Found",
     "message": "The match was cancelled because no one joined the room. Please try again later."
+   },
+   "ui": {
+     "you": "You",
+     "guest": "Guest",
+     "user": "User",
+     "userAvatar": "User avatar",
+     "profileImage": "Profile",
+     "opponentProfile": "Opponent profile",
+     "online": "Online",
+     "offline": "Offline",
+     "yourTurn": "Your turn",
+     "opponentsTurn": "Opponent's turn",
+     "turnActive": "Turn active",
+     "loadingSecretIdentity": "Loading your secret identity...",
+     "league": "League",
+     "position": "Position",
+     "age": "Age",
+     "shirtNumber": "Number",
+     "roomNotFound": "Room not found",
+     "roomFinished": "Room finished",
+     "allWorldwide": "All (Worldwide)",
+     "roomCodeExample": "e.g. 8X2A",
+     "connected": "Connected",
+     "disconnected": "Disconnected",
+     "findOutPlayer": "Find out who this player is!",
+     "pointsAbbr": "pts",
+     "winsAbbr": "W",
+     "lossesAbbr": "L",
+     "first": "1st",
+     "second": "2nd",
+     "third": "3rd",
+     "secondsAbbr": "s",
+     "yourPlayerCard": "Your Player Card",
+     "yes": "Yes",
+     "no": "No",
+     "close": "Close",
+     "unknownPlayer": "Unknown Player"
+   },
+   "footer": {
+     "copyright": "All rights reserved. Not affiliated with FIFA.",
+     "howToPlay": "How to Play",
+     "reportBug": "Report Bug"
+   },
+   "quit": {
+     "title": "Leave the game?",
+     "message": "If you leave now, you'll forfeit the match and your opponent will win.",
+     "stay": "Stay",
+     "leave": "Leave",
+     "quitGame": "Quit Game"
+   },
+   "chat": {
+     "emptyHistory": "The interrogation begins now. Ask the first question!",
+     "turnTimedOut": "Turn passed (timeout)",
+     "answer": "Answer: {{answer}}",
+     "questionPlaceholder": "e.g., Does he play in the Premier League?",
+     "stopDictation": "Stop dictation",
+     "startDictation": "Start dictation",
+     "sendQuestion": "Send question",
+     "waitingForAnswer": "Waiting for opponent to answer...",
+     "opponentThinking": "Opponent is thinking..."
+   },
+   "sniper": {
+     "title": "Sniper final guess",
+     "remainingLives": "{{count}} remaining lives",
+     "description": "Think you know who they are playing as? Search the master listing and lock it in.",
+     "confirmGuess": "Are you absolutely sure it's {{player}}? An incorrect guess will cost 1 life!",
+     "playerPlaceholder": "Type player name...",
+     "fireGuess": "Fire final guess",
+     "locked": "Locked until your attack turn.",
+     "searchError": "Could not load players."
+   },
+   "target": {
+     "opponentGuessing": "Your opponent is trying to guess this player. Keep your answers accurate!"
+   },
+   "leaderboard": {
+     "seasonStartingSoon": "Season Starting Soon",
+     "warmingUp": "The leaderboard is warming up",
+     "noRankedPlayers": "No ranked players yet — be one of the first to claim the top spot. Win your matches and your name will show up here.",
+     "winToTop": "Win to get to the top of the list.",
+     "globalRankings": "Global Rankings",
+     "seasonDescription": "See who dominates the pitch this season.",
+     "seasonActive": "Season 1 (Active)",
+     "lifetimeGlobal": "Lifetime (Global)",
+     "live": "LIVE",
+     "searchPlayers": "Search players",
+     "searchPlaceholder": "Find friends or rivals...",
+     "timePeriod": "Time period",
+     "topThree": "Top three players",
+     "player": "Player",
+     "points": "Points",
+     "wins": "Wins",
+     "losses": "Losses",
+     "winRatio": "Win Ratio",
+     "yourStanding": "... and your current standing ...",
+     "noSearchMatches": "No players match \"{{query}}\".",
+     "noPlayersForPeriod": "No players found for this period yet.",
+     "daily": "Daily",
+     "monthly": "Monthly",
+     "allTime": "All Time",
+     "failedToLoad": "Failed to load leaderboard data.",
+     "networkError": "Network error. Please try again later."
+   },
+   "authManual": {
+     "login": "Login",
+     "signUp": "Sign Up",
+     "username": "Username",
+     "email": "Email",
+     "password": "Password",
+     "authenticationFailed": "Authentication failed",
+     "noAccount": "Don't have an account? Sign Up",
+     "haveAccount": "Already have an account? Login"
+   },
+   "game": {
+     "roomTitle": "Game Room: {{id}}",
+     "interfacePlaceholder": "Game interface will be implemented here.",
+     "createFailed": "Failed to create game",
+     "connecting": "Connecting to game server...",
+     "checkingRoom": "Checking room…"
   }
 }

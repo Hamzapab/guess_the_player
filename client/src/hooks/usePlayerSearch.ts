@@ -3,10 +3,12 @@ import { useAuth } from '@clerk/clerk-react';
 import { fetchPlayers } from '../api/gameApi';
 import { useDebouncedValue } from './useDebouncedValue';
 import type { Player } from '../components/SniperGuess';
+import { useTranslation } from 'react-i18next';
 
 const MIN_QUERY_LENGTH = 2;
 
 export function usePlayerSearch(searchTerm: string, enabled = true) {
+  const { t } = useTranslation();
   const { getToken } = useAuth();
   const [players, setPlayers] = useState<Player[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -32,7 +34,7 @@ export function usePlayerSearch(searchTerm: string, enabled = true) {
         setPlayers(data);
       } catch (err) {
         if ((err as Error).name === 'AbortError') return; 
-        setError('Could not load players.');
+        setError(t("sniper.searchError"));
         setPlayers([]);
       } finally {
         if (!controller.signal.aborted) setIsLoading(false);
@@ -40,7 +42,7 @@ export function usePlayerSearch(searchTerm: string, enabled = true) {
     })();
 
     return () => controller.abort(); 
-  }, [query, enabled, getToken]);
+  }, [query, enabled, getToken, t]);
 
   return { players, isLoading, error };
 }

@@ -18,6 +18,7 @@ import { useBlockBackNavigation } from '../hooks/useBlockBackNavigation';
 import ConfirmQuitModal from "../components/ConfirmQuitModal";
 import { useNavigate } from 'react-router-dom';
 import { quitGame } from '../store/gameActions';
+import { useTranslation } from 'react-i18next';
 
 
 
@@ -25,6 +26,7 @@ export const GameRoom: React.FC = () => {
   const { roomId } = useParams<{ roomId: string }>();
   const [showQuitConfirm, setShowQuitConfirm] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   useBlockBackNavigation(() => setShowQuitConfirm(true));
   
@@ -51,14 +53,14 @@ export const GameRoom: React.FC = () => {
       if (cancelled) return;
 
       if (result === 'not found') {
-        toast.error('Room Not Found');
+        toast.error(t("ui.roomNotFound"));
         setStatus('denied');
         navigate('/', { replace: true });
         return;
       }
 
       if (result === 'Finished') {
-        toast.error('Room Finished');
+        toast.error(t("ui.roomFinished"));
         setStatus('denied');
         navigate('/', { replace: true });
         return;
@@ -70,7 +72,7 @@ export const GameRoom: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [roomId, navigate]);
+  }, [roomId, navigate, t]);
 
 
 
@@ -83,7 +85,7 @@ export const GameRoom: React.FC = () => {
   }, [isConnected, socket, roomId,roomStatus]);
 
   if (!isConnected) {
-    return <div className="loading-screen">Connecting to game server...</div>;
+    return <div className="loading-screen">{t("game.connecting")}</div>;
   }
 
   if (status === 'waiting') {
@@ -96,7 +98,7 @@ export const GameRoom: React.FC = () => {
     navigate("/")
   };
 
-  if (roomStatus === 'checking') return <p>Checking room…</p>;
+  if (roomStatus === 'checking') return <p>{t("game.checkingRoom")}</p>;
   if (roomStatus === 'denied') return null;
   return (
     <div className='bg-[#0C111A]'>

@@ -4,6 +4,7 @@ import { useUser } from "@clerk/clerk-react";
 import { Heart, Lock , Target} from 'lucide-react';
 import { submitFinalGuess } from '../store/gameActions';
 import { usePlayerSearch } from '../hooks/usePlayerSearch';
+import { useTranslation } from 'react-i18next';
 
 
 export interface Player {
@@ -23,6 +24,7 @@ export interface Player {
 
 
 export const SniperGuess: React.FC = () => {
+  const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const history = useGameStore((state) => state.history);
@@ -70,7 +72,7 @@ export const SniperGuess: React.FC = () => {
     e.preventDefault();
     if (!selectedPlayer) return;
 
-    if (window.confirm(`Are you absolutely sure it's ${selectedPlayer.name}? Incorrect guess will cost 1 life!`)) {
+    if (window.confirm(t("sniper.confirmGuess", { player: selectedPlayer.name }))) {
       submitFinalGuess(selectedPlayer._id,selectedPlayer.name);
       setSearchTerm('');
       setSelectedPlayer(null);
@@ -84,9 +86,9 @@ export const SniperGuess: React.FC = () => {
           <span className="text-lg">
             <Target className="w-3 h-3 text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.9)]" />
           </span>
-          <h3 className="font-bold text-sm text-gray-300 tracking-wider">SNIPER FINAL GUESS</h3>
+          <h3 className="font-bold text-sm text-gray-300 tracking-wider">{t("sniper.title")}</h3>
         </div>
-        <div className="flex gap-1 items-center " role="img" aria-label={`${myLives} Remaining Lives`}>
+        <div className="flex gap-1 items-center " role="img" aria-label={t("sniper.remainingLives", { count: myLives })}>
   {Array.from({ length: 3 }, (_, i) => (
     <Heart
       key={i}
@@ -97,7 +99,7 @@ export const SniperGuess: React.FC = () => {
 </div>
       </div>
       <p className="text-xs text-gray-400 mb-2">
-        Think you know who they are playing as? Search the master listing and lock it in.
+        {t("sniper.description")}
       </p>
 
       {(isMyTurn && !isPending) ? (
@@ -114,7 +116,7 @@ export const SniperGuess: React.FC = () => {
                 }
               }}
               onFocus={() => setIsOpen(true)}
-              placeholder="Type player name..."
+              placeholder={t("sniper.playerPlaceholder")}
               className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-red-500"
             />
 
@@ -140,13 +142,13 @@ export const SniperGuess: React.FC = () => {
             disabled={!selectedPlayer}
             className="w-full bg-red-600 hover:bg-red-500 disabled:opacity-30 disabled:cursor-not-allowed text-white py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider transition-colors"
           >
-            Fire Final Guess
+            {t("sniper.fireGuess")}
           </button>
         </form>
       ) : (
         <div className="flex justify-center items-center gap-3
         bg-gray-900 text-center text-gray-500 text-xs py-3 rounded-lg border border-gray-800 italic">
-          <Lock className="w-4 h-4 text-yellow-400 drop-shadow-[0_0_6px_rgba(250,204,21,0.9)]"  /> Locked until your attack turn.
+          <Lock className="w-4 h-4 text-yellow-400 drop-shadow-[0_0_6px_rgba(250,204,21,0.9)]"  /> {t("sniper.locked")}
         </div>
       )}
     </div>

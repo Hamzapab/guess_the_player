@@ -1,4 +1,6 @@
 
+import { useTranslation } from "react-i18next";
+
 export interface Player {
   id: number;
   name: string;
@@ -20,21 +22,22 @@ interface PodiumCardProps {
 interface PodiumStyle {
   badge: string;
   ring: string;
-  label: string;
 }
 
 const formatPoints = (n: number): string => n.toLocaleString("en-US");
 
 
 const PODIUM_STYLES: Record<PodiumRank, PodiumStyle> = {
-  1: { badge: "bg-yellow-500/20 text-yellow-300", ring: "border-yellow-400", label: "1ST" },
-  2: { badge: "bg-slate-500/30 text-slate-300", ring: "border-slate-400", label: "2ND" },
-  3: { badge: "bg-orange-500/20 text-orange-400", ring: "border-orange-500", label: "3RD" },
+  1: { badge: "bg-yellow-500/20 text-yellow-300", ring: "border-yellow-400" },
+  2: { badge: "bg-slate-500/30 text-slate-300", ring: "border-slate-400" },
+  3: { badge: "bg-orange-500/20 text-orange-400", ring: "border-orange-500" },
 };
 
 export const PodiumCard = ({ player, rank }: PodiumCardProps) => {
+  const { t } = useTranslation();
   const isFirst = rank === 1;
   const style = PODIUM_STYLES[rank];
+  const rankLabelKey = rank === 1 ? "ui.first" : rank === 2 ? "ui.second" : "ui.third";
 
   return (
     <div
@@ -53,7 +56,7 @@ export const PodiumCard = ({ player, rank }: PodiumCardProps) => {
       <span
         className={`mb-3 rounded px-2 py-0.5 text-[10px] font-bold tracking-wider ${style.badge}`}
       >
-        {style.label}
+        {t(rankLabelKey)}
       </span>
 
       <Avatar
@@ -64,13 +67,13 @@ export const PodiumCard = ({ player, rank }: PodiumCardProps) => {
       <h3 className={`mt-3 font-bold text-white ${isFirst ? "text-xl" : "text-base"}`}>
         {player.name}
       </h3>
-      <p className="text-sm font-semibold text-blue-400">{formatPoints(player.points)} pts</p>
+      <p className="text-sm font-semibold text-blue-400">{formatPoints(player.points)} {t("ui.pointsAbbr")}</p>
 
       <div className="mt-4 flex w-full justify-between rounded-lg bg-slate-900/60 px-3 py-2 text-xs">
         <span className={isFirst ? "font-semibold text-green-400" : "text-slate-400"}>
-          {player.wins} W
+          {player.wins} {t("ui.winsAbbr")}
         </span>
-        <span className="text-slate-400">{player.losses} L</span>
+        <span className="text-slate-400">{player.losses} {t("ui.lossesAbbr")}</span>
       </div>
     </div>
   );

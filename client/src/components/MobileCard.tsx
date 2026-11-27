@@ -2,8 +2,10 @@ import { useGameStore } from '../store/useGameStore';
 import { useUser } from '@clerk/clerk-react';
 import {  Clock } from "lucide-react";
 import PlayerCard from './mobilePlayer';
+import { useTranslation } from 'react-i18next';
 
 export const MobileCard = () => {
+  const { t } = useTranslation();
   const myTargetCard = useGameStore((state) => state.myTargetCard);
 
 
@@ -29,7 +31,7 @@ export const MobileCard = () => {
   if (!myTargetCard) {
     return (
       <div className="bg-gray-800 border border-gray-700 rounded-xl p-6 text-center text-gray-500 animate-pulse">
-        Loading your secret identity...
+        {t("ui.loadingSecretIdentity")}
       </div>
     );
   }
@@ -42,7 +44,7 @@ export const MobileCard = () => {
         <div className="flex items-center gap-3">
           <div className="w-3 h-3 rounded-full bg-blue-500 animate-pulse"></div>
           <div>
-            <h3 className="font-bold text-sm">{isMyTurn ? "YOUR TURN" : "OPPONENT'S TURN"}</h3>
+            <h3 className="font-bold text-sm">{isMyTurn ? t("ui.yourTurn") : t("ui.opponentsTurn")}</h3>
           </div>
         </div>
 
@@ -55,7 +57,7 @@ export const MobileCard = () => {
               className={`text-lg font-semibold tabular-nums w-7 text-right transition-colors duration-300 ${secondsLeft <= 10 ? "text-red-400" : "text-[#92A4C9]"
                 }`}
             >
-              {secondsLeft}s
+              {secondsLeft}{t("ui.secondsAbbr")}
             </span>
         </div>
       </div>
@@ -68,7 +70,7 @@ export const MobileCard = () => {
               <div className='w-9 h-9 overflow-hidden rounded-full'>
                 <img
                   src={user?.imageUrl}
-                  alt="Profile"
+                  alt={t("ui.profileImage")}
                 />
               </div>
               <span
@@ -77,12 +79,12 @@ export const MobileCard = () => {
               />
             </div>
             <div className='flex flex-col text-start'>
-              <span className="text-white text-sm font-medium">You</span>
+              <span className="text-white text-sm font-medium">{t("ui.you")}</span>
               <span
                 className={`text-xs ${isActive ? "text-emerald-400" : "text-neutral-500"
                   }`}
               >
-                {isActive ? "Online" : "Offline"}
+                {isActive ? t("ui.online") : t("ui.offline")}
               </span>
             </div>
           </div>
@@ -90,7 +92,7 @@ export const MobileCard = () => {
             ? "bg-[rgba(34,197,94,0.1)] text-[#22C55E]"
             : "bg-[rgba(107,114,128,0.1)] text-[#6B7280]"
             }`}>
-            {isMyTurn ? "Turn Active" : "Opponent's turn"}
+            {isMyTurn ? t("ui.turnActive") : t("ui.opponentsTurn")}
           </div>
         </div>
         {/* op */}
@@ -100,7 +102,7 @@ export const MobileCard = () => {
               <div className='w-9 h-9 overflow-hidden rounded-full'>
                 <img
                   src={opponentImageUrl}
-                  alt="Opponent Profile"
+                  alt={t("ui.opponentProfile")}
                 />
               </div>
               <span
@@ -115,7 +117,7 @@ export const MobileCard = () => {
                 className={`text-xs ${isActive ? "text-emerald-400" : "text-neutral-500"
                   }`}
               >
-                {isActive ? "Online" : "Offline"}
+                {isActive ? t("ui.online") : t("ui.offline")}
               </span>
             </div>
           </div>

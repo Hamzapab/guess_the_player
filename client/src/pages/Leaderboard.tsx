@@ -4,6 +4,7 @@ import { fetchLeaderboardCall } from "../api/gameApi";
 import { PodiumCard, Avatar } from "../components/leaderboard_components/PodiumCard";
 import type {  RankedPlayer } from "../components/leaderboard_components/PodiumCard";
 import { Footer } from "../components/Footer";
+import { useTranslation } from "react-i18next";
 
 type PeriodId = "daily" | "monthly" | "all";
 type Podium = [RankedPlayer, RankedPlayer, RankedPlayer];
@@ -18,10 +19,10 @@ interface ApiLeaderboardItem {
   losses: number;
 }
 
-const PERIODS: readonly { id: PeriodId; label: string; timeframe: string }[] = [
-  { id: "daily", label: "Daily", timeframe: "daily" },
-  { id: "monthly", label: "Monthly", timeframe: "monthly" },
-  { id: "all", label: "All Time", timeframe: "all" },
+const PERIODS: readonly { id: PeriodId; labelKey: string; timeframe: string }[] = [
+  { id: "daily", labelKey: "leaderboard.daily", timeframe: "daily" },
+  { id: "monthly", labelKey: "leaderboard.monthly", timeframe: "monthly" },
+  { id: "all", labelKey: "leaderboard.allTime", timeframe: "all" },
 ];
 
 /* ---------- Helpers ---------- */
@@ -39,6 +40,7 @@ const toPodium = (players: RankedPlayer[]): Podium | null => {
 
 /* ---------- Page ---------- */
 const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
+  const { t } = useTranslation();
   const [period, setPeriod] = useState<PeriodId>("all");
   const [seasonId, setSeasonId] = useState<string>("Season_1");
   const [query, setQuery] = useState<string>("");
@@ -84,7 +86,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
               const isMe = currentUserId && String(item.userId) === String(currentUserId);
               return {
               id: item.userId,
-              name: isMe ? "You" : (item.username || "Unknown Player"),
+              name: isMe ? t("ui.you") : (item.username || t("ui.unknownPlayer")),
               points: item.points || 0,
               wins: item.wins || 0,
               losses: item.losses || 0,
@@ -97,7 +99,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
           if (data.userRank) {
             setOutOfBoundsUser({
               id: data.userRank.userId,
-              name: "You",
+              name: t("ui.you"),
               points: data.userRank.points,
               wins: data.userRank.wins,
               losses: data.userRank.losses,
@@ -108,18 +110,18 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
             setOutOfBoundsUser(null);
           }
         } else {
-          setError(data.message || "Failed to load leaderboard data.");
+          setError(data.message || t("leaderboard.failedToLoad"));
         }
       } catch (err) {
         console.error("Leaderboard fetch error:", err);
-        setError("Network error. Please try again later.");
+        setError(t("leaderboard.networkError"));
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchLeaderboard();
-  }, [period, seasonId, currentUserId]);
+  }, [period, seasonId, currentUserId, t]);
 
   const normalizedQuery = query.trim().toLowerCase();
   const isSearching = normalizedQuery.length > 0;
@@ -150,23 +152,22 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
     {/* Badge */}
     <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-200">
       <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-      Season Starting Soon
+      {t("leaderboard.seasonStartingSoon")}
     </div>
 
     {/* Headline */}
     <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-      The leaderboard is warming up
+      {t("leaderboard.warmingUp")}
     </h2>
 
     {/* Placeholder body */}
     <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
-      No ranked players yet — be one of the first to claim the top spot.
-      Win your matches and your name will show up here.
+      {t("leaderboard.noRankedPlayers")}
     </p>
 
     {/* Hook line */}
     <p className="mt-4 text-base font-semibold text-white sm:text-lg">
-      Win to get to the top of the list.
+      {t("leaderboard.winToTop")}
     </p>
 
   </div>
@@ -176,9 +177,9 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
           {/* Header */}
           <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-3xl font-extrabold text-white">Global Rankings</h1>
+              <h1 className="text-3xl font-extrabold text-white">{t("leaderboard.globalRankings")}</h1>
               <p className="mt-1 text-sm text-slate-400">
-                See who dominates the pitch this season.
+                {t("leaderboard.seasonDescription")}
               </p>
             </div>
 
@@ -189,13 +190,13 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
                 onChange={(e) => setSeasonId(e.target.value)}
                 className="rounded-lg border border-slate-700/60 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-white outline-none focus:border-blue-500"
               >
-                <option value="Season_1">Season 1 (Active)</option>
-                <option value="global">Lifetime (Global)</option>
+                <option value="Season_1">{t("leaderboard.seasonActive")}</option>
+                <option value="global">{t("leaderboard.lifetimeGlobal")}</option>
               </select>
 
               <span className="flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-[10px] font-bold tracking-wider text-green-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
-                LIVE
+                {t("leaderboard.live")}
               </span>
             </div>
           </header>
@@ -203,7 +204,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
           {/* Controls */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <label className="relative block flex-1 sm:max-w-sm">
-              <span className="sr-only">Search players</span>
+              <span className="sr-only">{t("leaderboard.searchPlayers")}</span>
               <svg
                 className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
                 viewBox="0 0 24 24"
@@ -219,7 +220,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
                 type="search"
                 value={query}
                 onChange={handleSearch}
-                placeholder="Find friends or rivals..."
+                placeholder={t("leaderboard.searchPlaceholder")}
                 className="w-full rounded-lg border border-slate-700/60 bg-slate-800/60 py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-500 outline-none focus:border-blue-500"
               />
             </label>
@@ -227,9 +228,9 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
             <div
               className="inline-flex rounded-lg border border-slate-700/60 bg-slate-800/60 p-1"
               role="group"
-              aria-label="Time period"
+              aria-label={t("leaderboard.timePeriod")}
             >
-              {PERIODS.map(({ id, label }) => (
+              {PERIODS.map(({ id, labelKey }) => (
                 <button
                   key={id}
                   type="button"
@@ -241,7 +242,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
-                  {label}
+                  {t(labelKey)}
                 </button>
               ))}
             </div>
@@ -268,7 +269,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
               {podium && (
                 <section
                   className="mt-12 grid grid-cols-1 items-end gap-4 sm:grid-cols-3"
-                  aria-label="Top three players"
+                  aria-label={t("leaderboard.topThree")}
                 >
                   <div className="sm:order-2">
                     <PodiumCard player={podium[0]} rank={1} />
@@ -288,11 +289,11 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
                   <thead>
                     <tr className="border-b border-slate-700/60 text-[11px] uppercase tracking-wider text-slate-500">
                       <th scope="col" className="px-4 py-3 font-semibold">#</th>
-                      <th scope="col" className="px-4 py-3 font-semibold">Player</th>
-                      <th scope="col" className="px-4 py-3 text-right font-semibold text-blue-400">Points</th>
-                      <th scope="col" className="hidden px-4 py-3 text-right font-semibold sm:table-cell">Wins</th>
-                      <th scope="col" className="hidden px-4 py-3 text-right font-semibold sm:table-cell">Losses</th>
-                      <th scope="col" className="px-4 py-3 text-right font-semibold">Win Ratio</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">{t("leaderboard.player")}</th>
+                      <th scope="col" className="px-4 py-3 text-right font-semibold text-blue-400">{t("leaderboard.points")}</th>
+                      <th scope="col" className="hidden px-4 py-3 text-right font-semibold sm:table-cell">{t("leaderboard.wins")}</th>
+                      <th scope="col" className="hidden px-4 py-3 text-right font-semibold sm:table-cell">{t("leaderboard.losses")}</th>
+                      <th scope="col" className="px-4 py-3 text-right font-semibold">{t("leaderboard.winRatio")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -347,7 +348,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
                       <>
                         <tr className="border-t-2 border-dashed border-slate-700/60 bg-slate-900/60">
                           <td colSpan={6} className="py-2 text-center text-xs text-slate-500 italic">
-                            ... and your current standing ...
+                            {t("leaderboard.yourStanding")}
                           </td>
                         </tr>
                         <tr className="bg-blue-600/20 font-bold border-t border-blue-500/30">
@@ -359,7 +360,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
                           <td className="px-4 py-4">
                             <div className="flex items-center gap-3">
                               <Avatar player={outOfBoundsUser} className="h-8 w-8 text-xs" />
-                              <span className="font-semibold text-blue-400">You</span>
+                              <span className="font-semibold text-blue-400">{t("ui.you")}</span>
                             </div>
                           </td>
                           <td className="px-4 py-4 text-right font-bold text-white">
@@ -383,8 +384,8 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
                       <tr>
                         <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
                           {isSearching
-                            ? `No players match "${query}".`
-                            : "No players found for this period yet."}
+                            ? t("leaderboard.noSearchMatches", { query })
+                            : t("leaderboard.noPlayersForPeriod")}
                         </td>
                       </tr>
                     )}
