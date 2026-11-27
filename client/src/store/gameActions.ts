@@ -18,7 +18,7 @@ export const joinRoom = (roomId: string) => {
     return;
   }
   
-  console.log('Emitting join_room with roomId:', roomId);
+  // console.log('Emitting join_room with roomId:', roomId);
   socket.emit('join_room', { roomId });
 };
 
@@ -85,7 +85,7 @@ export const getMyCard = ( roomId : string) =>{
     socket.connect();
     return;
   }
-    console.log('Emitting get my card with roomId:', roomId);
+    // console.log('Emitting get my card with roomId:', roomId);
   socket.emit('get_my_target_card', { roomId });
 }
 

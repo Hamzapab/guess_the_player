@@ -74,7 +74,7 @@ const Home = () => {
 
     try{
       const roomFound = await roomExists(code)
-      console.log(roomFound)
+      // console.log(roomFound)
 
        if(roomFound === "Finished"){
         toast.error(t("ui.roomFinished"))
@@ -89,7 +89,7 @@ const Home = () => {
       toast.error(t("ui.roomNotFound"))
 
     }catch(err){
-      console.log(err)
+      // console.log(err)
     }
 
   };

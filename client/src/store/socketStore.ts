@@ -11,6 +11,8 @@ interface SocketState {
   disconnect: () => void;
 }
 
+const BACKEND_API = import.meta.env.VITE_BACKEND_API
+
 export const useSocketStore = create<SocketState>((set, get) => ({
   socket: null,
   isConnected: false,
@@ -22,17 +24,17 @@ export const useSocketStore = create<SocketState>((set, get) => ({
     const { socket: existingSocket, isConnected } = get();
     if (existingSocket || isConnected) return;
 
-    const socket = io('http://localhost:5000', {
+    const socket = io(`${BACKEND_API}`, {
       auth: { token },
     });
 
     socket.on('connect', () => {
-      console.log('Socket connected:', socket.id);
+      // console.log('Socket connected:', socket.id);
       set({ isConnected: true });
     });
 
     socket.on('disconnect', () => {
-      console.log('Socket disconnected');
+      // console.log('Socket disconnected');
       set({ isConnected: false });
     });
 

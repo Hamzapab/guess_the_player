@@ -18,7 +18,7 @@ export const matchMakingHandler = (
     
     if (!isAlreadyInQueue) {
       matchmakingQueue.push({ socket, userId });
-      console.log(`User ${userId} joined matchmaking. Queue size: ${matchmakingQueue.length}`);
+      // console.log(`User ${userId} joined matchmaking. Queue size: ${matchmakingQueue.length}`);
       
       // Immediately check if we can form a match
       attemptMatchmaking(matchmakingQueue);
@@ -29,7 +29,7 @@ export const matchMakingHandler = (
      const user = socket.data.user;
     const userId = user?.userId;
     matchmakingQueue = matchmakingQueue.filter(p => p.userId !== userId);
-    console.log(`User ${userId} left matchmaking. Queue size: ${matchmakingQueue.length}`);
+    // console.log(`User ${userId} left matchmaking. Queue size: ${matchmakingQueue.length}`);
   });
   
 };

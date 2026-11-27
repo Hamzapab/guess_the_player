@@ -13,7 +13,7 @@ export const registerConnectionHandlers = (
   const user = socket.data.user;
 
   socket.on('disconnect', async () => {
-    console.log(`User ${user?.userId} disconnected`);
+    // console.log(`User ${user?.userId} disconnected`);
     const roomId = socket.data.roomId;
 
     //  user disconnect  -> remove it from queue
@@ -42,7 +42,7 @@ export const registerConnectionHandlers = (
         const isUserBack = connectedSockets.some(s => (s as any).user?.userId === user?.userId);
 
         if (!isUserBack) {
-          console.log(`User ${user?.userId} failed to reconnect. Forfeiting game.`);
+          // console.log(`User ${user?.userId} failed to reconnect. Forfeiting game.`);
 
           // Figure out who the winner is (the person who DIDN'T disconnect)
           const disconnectedPlayerId = user?.userId;

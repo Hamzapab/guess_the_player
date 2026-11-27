@@ -24,7 +24,7 @@ export const QuickMatchCard: React.FC<QuickMatchCard> = ({
     if (!socket) return;
 
     const handleMatchFound = (data: { roomId: string }) => {
-      console.log('Match found! Room ID:', data.roomId);
+      // console.log('Match found! Room ID:', data.roomId);
 
       navigate(`/game/${data.roomId}`);
       

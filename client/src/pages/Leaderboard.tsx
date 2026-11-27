@@ -299,9 +299,9 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
                   <tbody>
                     {tablePlayers.map((player) => {
                       const isCurrentUser = String(player.id) === String(currentUserId);
-                      console.log(String(player.id))
-                      console.log(String(currentUserId))
-                      console.log("#################")
+                      // console.log(String(player.id))
+                      // console.log(String(currentUserId))
+                      // console.log("#################")
 
                       return (
                         <tr

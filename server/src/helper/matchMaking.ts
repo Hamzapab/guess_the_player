@@ -42,7 +42,7 @@ export const attemptMatchmaking = async (matchmakingQueue: { socket: Socket; use
 
         await newGame.save();
 
-        console.log(`Match found! Game created in DB. Pairing ${player1.userId} and ${player2.userId} in room ${roomId}`);
+        // console.log(`Match found! Game created in DB. Pairing ${player1.userId} and ${player2.userId} in room ${roomId}`);
 
         player1.socket.emit('match_found', { roomId });
         player2.socket.emit('match_found', { roomId });

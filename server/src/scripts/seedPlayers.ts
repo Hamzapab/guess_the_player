@@ -29,12 +29,12 @@ const importData = async () => {
   try {
     await connectDB();
 
-    console.log(playersWithSearch.length)
+    // console.log(playersWithSearch.length)
     await Player.deleteMany({});
-    console.log('Data Destroyed...');
+    // console.log('Data Destroyed...');
 
     await Player.insertMany(playersWithSearch);
-    console.log('Data Imported!');
+    // console.log('Data Imported!');
 
     process.exit();
   } catch (error) {

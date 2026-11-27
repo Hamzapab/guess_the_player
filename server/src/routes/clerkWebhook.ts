@@ -14,7 +14,7 @@ router.post(
 
       const eventType = event.type;
 
-      console.log("Clerk webhook:", eventType);
+      // console.log("Clerk webhook:", eventType);
 
       // USER CREATED
       if (eventType === "user.created") {
@@ -36,7 +36,7 @@ router.post(
             stats: {},
           });
 
-          console.log("User created in database:", clerkUser.id);
+          // console.log("User created in database:", clerkUser.id);
         }
       }
 
@@ -56,7 +56,7 @@ router.post(
           }
         );
 
-        console.log("User updated in database:", clerkUser.id);
+        // console.log("User updated in database:", clerkUser.id);
       }
 
       // USER DELETED
@@ -65,7 +65,7 @@ router.post(
           clerkId: event.data.id,
         });
 
-        console.log("User deleted from database:", event.data.id);
+        // console.log("User deleted from database:", event.data.id);
       }
 
       return res.status(200).json({

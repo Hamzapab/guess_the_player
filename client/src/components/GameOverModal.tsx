@@ -31,8 +31,8 @@ export const GameOverModal = () => {
   const [seasonId] = useState<string>("Season_1");
   const [ stats , setStats] =  useState<Stats | null>(null)
 
-  console.log("this is user id :" + currentUserId )
-  console.log("this is season :" + seasonId )
+  // console.log("this is user id :" + currentUserId )
+  // console.log("this is season :" + seasonId )
 
   // fetch my Stats 
   useEffect(() => {
@@ -49,7 +49,7 @@ export const GameOverModal = () => {
               globalPoints: data.global?.stats?.points ?? 0,
             });
           } else {
-            console.log(data.message || "Failed to load Stats data.");
+            // console.log(data.message || "Failed to load Stats data.");
           }
         } catch (err) {
           console.error("Stats fetch error:", err);

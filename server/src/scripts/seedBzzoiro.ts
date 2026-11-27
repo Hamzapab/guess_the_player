@@ -110,9 +110,9 @@ function transformPlayer(
 
 
 async function main() {
-  console.log('Connecting to MongoDB...');
+  // console.log('Connecting to MongoDB...');
   await mongoose.connect(MONGO_URI);
-  console.log('Connected.');
+  // console.log('Connected.');
 
   const seen = new Set<number>();      
   const allPlayers: IPlayerSeed[] = [];
@@ -120,12 +120,12 @@ async function main() {
   let failed = 0;
 
   for (const league of LEAGUES) {
-    console.log(`\n=== League: ${league.name} (id=${league.id}) ===`);
+    // console.log(`\n=== League: ${league.name} (id=${league.id}) ===`);
 
     let teams;
     try {
       teams = await fetchTeamsByLeague(league.id, league.seasonId);
-      console.log(`  Found ${teams.length} teams`);
+      // console.log(`  Found ${teams.length} teams`);
     } catch (err) {
       console.error(`  Failed to fetch teams for ${league.name}:`, (err as Error).message);
       continue;
@@ -133,7 +133,7 @@ async function main() {
 
     for (const team of teams) {
       await sleep(CALL_DELAY_MS);
-      console.log(`  → Team: ${team.name} (id=${team.id})`);
+      // console.log(`  → Team: ${team.name} (id=${team.id})`);
 
       let squad;
       try {
@@ -145,7 +145,7 @@ async function main() {
       }
 
       const squadPlayers = squad.players ?? [];
-      console.log(`    ${squadPlayers.length} players in squad`);
+      // console.log(`    ${squadPlayers.length} players in squad`);
 
       for (const sp of squadPlayers) {
         if (seen.has(sp.id)) continue;   // already processed in another league
@@ -173,10 +173,10 @@ async function main() {
     }
   }
 
-  console.log(`\n=== Summary ===`);
-  console.log(`  Players collected: ${allPlayers.length}`);
-  console.log(`  Skipped (invalid): ${skipped}`);
-  console.log(`  Failed requests:   ${failed}`);
+  // console.log(`\n=== Summary ===`);
+  // console.log(`  Players collected: ${allPlayers.length}`);
+  // console.log(`  Skipped (invalid): ${skipped}`);
+  // console.log(`  Failed requests:   ${failed}`);
 
   if (allPlayers.length === 0) {
     console.warn('Nothing to insert — aborting.');
@@ -185,7 +185,7 @@ async function main() {
   }
 
   
-  console.log('\nUpserting into MongoDB...');
+  // console.log('\nUpserting into MongoDB...');
   const bulkOps = allPlayers.map((p) => ({
     updateOne: {
       filter: { bzzoiroId: p.bzzoiroId },
@@ -195,15 +195,15 @@ async function main() {
   }));
 
   const result = await Player.bulkWrite(bulkOps, { ordered: false });
-  console.log(`  Matched: ${result.matchedCount}, Upserted: ${result.upsertedCount}, Modified: ${result.modifiedCount}`);
+  // console.log(`  Matched: ${result.matchedCount}, Upserted: ${result.upsertedCount}, Modified: ${result.modifiedCount}`);
 
   //  hard reset 
   // await Player.deleteMany({});
   // await Player.insertMany(allPlayers);
-  // console.log('  Hard reset + insert done.');
+  // // console.log('  Hard reset + insert done.');
 
   await mongoose.disconnect();
-  console.log('Done.');
+  // console.log('Done.');
 }
 
 main().catch((err) => {

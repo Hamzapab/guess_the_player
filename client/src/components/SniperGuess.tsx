@@ -33,7 +33,7 @@ export const SniperGuess: React.FC = () => {
   const dropdownRef = useRef<HTMLFormElement | null>(null);
 
 
-  console.log(lives)
+  // console.log(lives)
   
   const currentTurn = useGameStore((state) => state.currentTurn);
 

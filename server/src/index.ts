@@ -38,5 +38,5 @@ const httpServer = http.createServer(app);
 initializeSocket(httpServer);
 
 httpServer.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+  // console.log(`Server is running on port ${port}`);
 });

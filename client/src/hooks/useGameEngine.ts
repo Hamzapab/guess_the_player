@@ -66,7 +66,7 @@ export const useGameEngine = () => {
 
     // 3. The server hands target card
     socket.on('your_target_card', (data) => {
-      console.log("client recieve target card :" + data.targetCard)
+      // console.log("client recieve target card :" + data.targetCard)
       setRoomState({ myTargetCard: data.targetCard });
     });
 

@@ -17,7 +17,7 @@ export const WaitingLobby = () => {
   const navigate = useNavigate();
   const gameCancled = useGameStore((state) => state.gameCancled);
 
-  console.log("gameCancled" + gameCancled)
+  // console.log("gameCancled" + gameCancled)
 
 
   const handleCancel = () => {

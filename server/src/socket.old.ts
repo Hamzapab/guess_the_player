@@ -98,15 +98,15 @@ export const initializeSocket = (httpServer: HttpServer) => {
 
   io.on('connection', (socket: Socket) => {
     const user = socket.data.user;
-    console.log(`User connected: ${user.userId}`);
+    // console.log(`User connected: ${user.userId}`);
 
     socket.onAny((eventName, ...args) => {
-      console.log(`[DEBUG] Event received: ${eventName}`, args);
+      // console.log(`[DEBUG] Event received: ${eventName}`, args);
     });
 
   socket.on('join_room', async ({ roomId }: { roomId: string }) => {
-  console.log("Join event tirggered")
-  console.log("User :" + user?.userId)
+  // console.log("Join event tirggered")
+  // console.log("User :" + user?.userId)
   try {
     const game = await Game.findOne({ roomId });
 
@@ -228,8 +228,8 @@ export const initializeSocket = (httpServer: HttpServer) => {
       });
     }
 
-    console.log(`User ${currentUserId} joined room: ${roomId}`);
-    console.log(`Players in DB for room: ${game.players.length}`);
+    // console.log(`User ${currentUserId} joined room: ${roomId}`);
+    // console.log(`Players in DB for room: ${game.players.length}`);
 
   } catch (error) {
     console.error('Error joining room:', error);
@@ -314,7 +314,7 @@ export const initializeSocket = (httpServer: HttpServer) => {
 
     // Event for a player to safely discover their own assigned card without exposure
     socket.on('get_my_target_card', async ({ roomId }: { roomId: string }) => {
-      console.log("Server emit target card")
+      // console.log("Server emit target card")
       try {
         const game = await Game.findOne({ roomId });
         if (!game || !game.targetPlayers) {
@@ -503,7 +503,7 @@ export const initializeSocket = (httpServer: HttpServer) => {
           // Get current lives (default to 3 if not set)
           let currentLives = game.remainingGuesses.get(currentUserId) ?? 3;
           currentLives -= 1;
-          console.log("wrong guess , remaining lives " + currentLives)
+          // console.log("wrong guess , remaining lives " + currentLives)
           game.remainingGuesses.set(currentUserId, currentLives);
 
           game.history.push({
@@ -559,7 +559,7 @@ export const initializeSocket = (httpServer: HttpServer) => {
     });
 
     socket.on('disconnect', async () => {
-      console.log(`User ${user?.userId} disconnected`);
+      // console.log(`User ${user?.userId} disconnected`);
       const roomId = socket.data.roomId;
 
       if (!roomId) return; // User wasn't in a room
@@ -585,7 +585,7 @@ export const initializeSocket = (httpServer: HttpServer) => {
           const isUserBack = connectedSockets.some(s => (s as any).user?.userId === user?.userId);
 
           if (!isUserBack) {
-            console.log(`User ${user?.userId} failed to reconnect. Forfeiting game.`);
+            // console.log(`User ${user?.userId} failed to reconnect. Forfeiting game.`);
 
             // Figure out who the winner is (the person who DIDN'T disconnect)
             const disconnectedPlayerId = user?.userId;

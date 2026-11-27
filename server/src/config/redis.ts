@@ -1,7 +1,7 @@
 import { Redis } from 'ioredis';
 
 // Connects to local Redis by default, or uses process.env.REDIS_URL in production
-const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379';
+const redisUrl = process.env.REDIS_URL || ''
 
 export const redis = new Redis(redisUrl, {
   maxRetriesPerRequest: 3,
@@ -12,7 +12,7 @@ export const redis = new Redis(redisUrl, {
 });
 
 redis.on('connect', () => {
-  console.log('✅ Connected to Redis successfully');
+  // console.log('✅ Connected to Redis successfully');
 });
 
 redis.on('error', (err) => {

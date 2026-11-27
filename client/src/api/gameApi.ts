@@ -35,7 +35,7 @@ export const roomExists = async (roomCode: string): Promise<string> => {
     }
 
     const data = await res.json();
-    console.log(data.game)
+    // console.log(data.game)
 
     if(data.game.status === "finished"){
       return "Finished"

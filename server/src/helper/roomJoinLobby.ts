@@ -30,7 +30,7 @@ export default function scheduleRoomWaitTimeout(roomId: string, io: Server) {
           message: 'No opponent joined in time. Room closed.',
         });
         await Game.deleteOne({ roomId });
-        console.log(`Room ${roomId} deleted after join timeout.`);
+        // console.log(`Room ${roomId} deleted after join timeout.`);
       }
     } catch (error) {
       console.error(`Error handling join timeout for room ${roomId}:`, error);

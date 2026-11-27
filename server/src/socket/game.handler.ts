@@ -108,7 +108,7 @@ export const registerGameHandlers = (
 
   // Event for a player to safely discover their own assigned card without exposure
   socket.on('get_my_target_card', async ({ roomId }: { roomId: string }) => {
-    console.log("Server emit target card")
+    // console.log("Server emit target card")
     try {
       const game = await Game.findOne({ roomId });
       if (!game || !game.targetPlayers) {
@@ -238,7 +238,7 @@ export const registerGameHandlers = (
   });
 
   socket.on('submit_final_guess', async ({ roomId, guessedPlayerId, guessedPlayer }: { roomId: string, guessedPlayerId: string, guessedPlayer: string }) => {
-    console.log('HIT FINAL GUESS')
+    // console.log('HIT FINAL GUESS')
     try {
       const game = await Game.findOne({ roomId });
       if (!game || game.status !== 'active') return;
@@ -333,7 +333,7 @@ export const registerGameHandlers = (
         // Get current lives (default to 3 if not set)
         let currentLives = game.remainingGuesses.get(currentUserId) ?? 3;
         currentLives -= 1;
-        console.log("wrong guess , remaining lives " + currentLives)
+        // console.log("wrong guess , remaining lives " + currentLives)
         game.remainingGuesses.set(currentUserId, currentLives);
 
         game.history.push({

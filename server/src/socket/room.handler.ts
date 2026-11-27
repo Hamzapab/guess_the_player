@@ -13,8 +13,8 @@ export const registerRoomHandlers = (
   const user = socket.data.user;
 
   socket.on('join_room', async ({ roomId }: { roomId: string }) => {
-    console.log("Join event tirggered")
-    console.log("User :" + user?.userId)
+    // console.log("Join event tirggered")
+    // console.log("User :" + user?.userId)
     try {
       const game = await Game.findOne({ roomId });
 
@@ -136,8 +136,8 @@ export const registerRoomHandlers = (
         });
       }
 
-      console.log(`User ${currentUserId} joined room: ${roomId}`);
-      console.log(`Players in DB for room: ${game.players.length}`);
+      // console.log(`User ${currentUserId} joined room: ${roomId}`);
+      // console.log(`Players in DB for room: ${game.players.length}`);
 
     } catch (error) {
       console.error('Error joining room:', error);

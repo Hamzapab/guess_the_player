@@ -17,7 +17,7 @@ export const handleMatchCompletion = async (
     // calculate points
     const winnerPoints = calculatePointsEarned(totalQuestionsUsed, true);
     const loserPoints = calculatePointsEarned(totalQuestionsUsed, false); 
-    console.log("WINNNNER POINTS :"  + winnerPoints )
+    // console.log("WINNNNER POINTS :"  + winnerPoints )
 
     // 1. Update Winner Stats
     await updateUserStats({
@@ -39,7 +39,7 @@ export const handleMatchCompletion = async (
       won: false,
     });
 
-    console.log(`Match ${roomId} completed in ${totalQuestionsUsed} questions. Winner earned ${winnerPoints} pts.`);
+    // console.log(`Match ${roomId} completed in ${totalQuestionsUsed} questions. Winner earned ${winnerPoints} pts.`);
   } catch (error) {
     console.error('Error updating leaderboard on match completion:', error);
   }

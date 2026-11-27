@@ -41,7 +41,7 @@ export const initializeSocket = (httpServer: HttpServer) => {
   io.on('connection', (socket: Socket) => {
     const user = socket.data.user;
     const currentUserId = user?.userId;
-    console.log(`User connected: ${currentUserId}`);
+    // console.log(`User connected: ${currentUserId}`);
 
     if (currentUserId) {
       const currentSessions = activeUsers.get(currentUserId) || 0;
@@ -52,7 +52,7 @@ export const initializeSocket = (httpServer: HttpServer) => {
     }
 
     socket.onAny((eventName, ...args) => {
-      console.log(`[DEBUG] Event received: ${eventName}`, args);
+      // console.log(`[DEBUG] Event received: ${eventName}`, args);
     });
 
     registerRoomHandlers(io, socket, startTurnTimer);

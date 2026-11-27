@@ -31,7 +31,7 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
     // Fetch from Redis
     if (redisResult.length > 0) {
 
-      console.log("HITTT REDIIIIIS");
+      // console.log("HITTT REDIIIIIS");
 
       const userIds: string[] = [];
       const scoreMap: Record<string, number> = {};
@@ -66,7 +66,7 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
       });
     } else {
       // Fallback to MongoDB if Redis key is empty/cold
-      console.log("MISS REDIIIIIS")
+      // console.log("MISS REDIIIIIS")
       let queryFilter: any = { seasonId };
       let sortField = 'stats.points';
 

@@ -141,11 +141,11 @@ async function loadCache(): Promise<Record<string, ImageResult>> {
 async function main() {
   const output = await loadCache();
   const todo = players.filter((p) => output[p.name]?.status !== 'ok');
-  console.log(`${players.length - todo.length} cached, ${todo.length} to fetch (~${Math.ceil((todo.length * DELAY_MS) / 60000)} min)`);
+  // console.log(`${players.length - todo.length} cached, ${todo.length} to fetch (~${Math.ceil((todo.length * DELAY_MS) / 60000)} min)`);
 
   for (const [i, player] of todo.entries()) {
     output[player.name] = await resolvePlayer(player.name, player.club);
-    console.log(`[${i + 1}/${todo.length}] ${player.name}: ${output[player.name].status}`);
+    // console.log(`[${i + 1}/${todo.length}] ${player.name}: ${output[player.name].status}`);
 
     if ((i + 1) % SAVE_EVERY === 0) await writeFile(OUTPUT_FILE, JSON.stringify(output, null, 2), 'utf8');
     await sleep(DELAY_MS);
@@ -154,14 +154,14 @@ async function main() {
   await writeFile(OUTPUT_FILE, JSON.stringify(output, null, 2), 'utf8');
 
   const entries = Object.entries(output);
-  console.log(`\nResolved ${entries.filter(([, r]) => r.status === 'ok').length}/${entries.length} cleanly.`);
+  // console.log(`\nResolved ${entries.filter(([, r]) => r.status === 'ok').length}/${entries.length} cleanly.`);
   for (const status of ['review', 'not-found', 'no-image'] as const) {
     const lines = entries
       .filter(([, r]) => r.status === status)
       .map(([n, r]) => (r.matchedName ? `${n}  ->  matched "${r.matchedName}" (${r.team ?? '?'})` : n));
-    if (lines.length) console.log(`\n[${status}] ${lines.length}:\n  ${lines.join('\n  ')}`);
+    if (lines.length) // console.log(`\n[${status}] ${lines.length}:\n  ${lines.join('\n  ')}`);
   }
-  console.log('\nFix [review]/[not-found] via SEARCH_OVERRIDES and re-run (cached "ok" entries are skipped).');
+  // console.log('\nFix [review]/[not-found] via SEARCH_OVERRIDES and re-run (cached "ok" entries are skipped).');
 }
 
 main().catch((err) => {
