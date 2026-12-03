@@ -22,7 +22,7 @@
     "react-hot-toast": "^2.6.1",
     "react-i18next": "^17.0.12",
     "react-router-dom": "^7.10.1",
-    "socket.io-client": "^4.8.1",
+    "socket.io-client": "^4.2.0",
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.18",
     "zustand": "^5.0.9"
@@ -40,5 +40,8 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4"
+  },
+   "overrides": {
+    "ws": "^8.23.0"
   }
 }
