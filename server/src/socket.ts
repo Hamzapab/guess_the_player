@@ -47,7 +47,7 @@ export const initializeSocket = (httpServer: HttpServer) => {
       const currentSessions = activeUsers.get(currentUserId) || 0;
       activeUsers.set(currentUserId, currentSessions + 1);
       
-      // Broadcast the new unique user count to everyone
+      // Broadcast thes new unique user count to everyone
       io.emit('online_count_update', { count: activeUsers.size });
     }
 
