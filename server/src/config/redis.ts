@@ -12,7 +12,7 @@ export const redis = new Redis(redisUrl, {
 });
 
 redis.on('connect', () => {
-  // console.log('✅ Connected to Redis successfully');
+   console.log('✅ Connected to Redis successfully');
 });
 
 redis.on('error', (err) => {

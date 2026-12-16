@@ -1,5 +1,4 @@
 import { Server, Socket } from 'socket.io';
-import crypto from 'crypto';
 import { Server as HttpServer } from 'http';
 import { createTurnTimer } from './socket/turnTimer.js';
 import { registerAuthMiddleware } from './socket/auth.middleware.js';

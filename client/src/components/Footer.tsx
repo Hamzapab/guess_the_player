@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom';
-import { Circle, X, HelpCircle, AlertTriangle } from 'lucide-react';
+import { HelpCircle, AlertTriangle } from 'lucide-react';
+import { FaGithub } from "react-icons/fa";
+import { FaXTwitter } from 'react-icons/fa6';
 import { useTranslation } from 'react-i18next';
 
 export const Footer = () => {
@@ -35,11 +37,11 @@ export const Footer = () => {
               <span>{t("footer.reportBug")}</span>
             </button>
             <div className="h-4 w-px bg-slate-700 hidden sm:block"></div>
-            <a href="#" className="hover:text-cyan-400 transition-colors">
-              <X size={18} />
+            <a href="https://x.com/hamza_webdev" className="hover:text-cyan-400 transition-colors">
+              <FaXTwitter size={18} />
             </a>
-            <a href="#" className="hover:text-cyan-400 transition-colors">
-              <Circle size={18} />
+            <a href="https://github.com/Hamzapab" className="hover:text-cyan-400 transition-colors">
+              <FaGithub size={18} />
             </a>
           </div>
 
