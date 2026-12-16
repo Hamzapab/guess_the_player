@@ -89,7 +89,7 @@ const Home = () => {
       toast.error(t("ui.roomNotFound"))
 
     }catch(err){
-      // console.log(err)
+      console.log(err)
     }
 
   };

@@ -122,7 +122,7 @@ export const InterrogationChat: React.FC = () => {
                   <span className="w-6 h-6 rounded-full overflow-hidden shrink-0">
                     <img
                       src={playerInfo?.imageUrl}
-                      alt=""
+                      alt={playerInfo?.imageUrl}
                       className="w-full h-full object-cover"
                     />
                   </span>
