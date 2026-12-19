@@ -159,7 +159,7 @@ async function main() {
     const lines = entries
       .filter(([, r]) => r.status === status)
       .map(([n, r]) => (r.matchedName ? `${n}  ->  matched "${r.matchedName}" (${r.team ?? '?'})` : n));
-    if (lines.length) // console.log(`\n[${status}] ${lines.length}:\n  ${lines.join('\n  ')}`);
+    if (lines.length) console.log(`\n[${status}] ${lines.length}:\n  ${lines.join('\n  ')}`);
   }
    // console.log('\nFix [review]/[not-found] via SEARCH_OVERRIDES and re-run (cached "ok" entries are skipped).');
 }
