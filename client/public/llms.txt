@@ -1,0 +1,8 @@
+# Guess The Player
+
+> A football guessing game: identify players from clues, streaks and stats, and climb the leaderboard.
+
+## Play
+- [Home](https://YOUR_DOMAIN/): start a game and see today's challenge.
+- [Leaderboard](https://YOUR_DOMAIN/leaderboard): top players and streaks.
+- [How to play](https://YOUR_DOMAIN/how-to-play): rules and scoring.

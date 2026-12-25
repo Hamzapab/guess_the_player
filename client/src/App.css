@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 
 #root {
   margin: 0 ;
@@ -32,7 +31,7 @@
 /* Font */
 
 body{
-  font-family: "Lexend", sans-serif;
+  font-family: "Lexend Variable", system-ui, sans-serif;
   font-style: normal;
 }
 
@@ -89,6 +88,9 @@ body{
 .cl-formFieldAction__password{
   color:#4b5563;
 }
+.cl-formFieldAction {
+  color: #cbd5e1;
+}
 
 .cl-formButtonPrimary{
   background-color: #135BEC;
@@ -100,15 +102,14 @@ body{
   color: white !important;
 }
 
-.cl-formResendCodeLink{
+.cl-formFieldInputShowPasswordButton, .cl-formResendCodeLink{
   color: rgb(174, 172, 172);
 }
 
+
 /***************** Hero Page  ******************/
 #hero{
-  background-image: url('./assets/hero_bg_overlay.png');
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-color: #020617;
 }
 
 
@@ -117,7 +118,7 @@ body{
 #home{
    background-image: 
     linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url('./assets/ambieant_pitch.png');
+    url('./assets/optimized/ambieant_pitch.webp');
   background-size: cover;
   background-repeat: no-repeat;
 }

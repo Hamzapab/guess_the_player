@@ -1,28 +1,28 @@
 import { SignIn, SignUp } from "@clerk/clerk-react";
 import { useState } from "react";
-import lovedbyfan from "../assets/lovedbyfan.png";
+import lovedbyfan from "../assets/optimized/lovedbyfan.webp";
 import { useTranslation } from 'react-i18next';
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
-
-
 
 const HeroPage = () => {
   const { t } = useTranslation();
 
   return (
-    <div className=" min-w-0 text-center mt-20 md:flex-1 md:mt-0 md:ps-4 md:text-start">
+    <div className="min-w-0 text-center mt-20 md:flex-1 md:mt-0 md:ps-4 md:text-start">
       <div>
-        <h2 className="text-5xl font-bold text-white mb-5">
+        {/* CHANGED: h2 -> h1, gradient text -> solid sky-300 */}
+        <h1 className="text-5xl font-bold text-white mb-5">
           <span>{t("hero.testYour")}</span> <br />
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-[#135BEC] to-[#22D3EE]">
+          <span className="text-sky-300">
             {t("hero.footballIQ")}
           </span>
-        </h2>
-        <p className="text-[#92A4C9] mb-5 font-light">
+        </h1>
+        {/* CHANGED: text-[#92A4C9] -> text-slate-200 (contrast) */}
+        <p className="text-slate-200 mb-5 font-light max-md:max-w-sm">
           {t("hero.description")}
         </p>
-        <img className="w-80 mx-auto md:mx-0" src={lovedbyfan} alt={t("hero.fansAlt")} />
+        <img className="w-80 mx-auto md:mx-0" src={lovedbyfan} alt={t("hero.fansAlt")} width={448} height={40} loading="lazy" decoding="async" />
       </div>
     </div>
   )
@@ -35,11 +35,24 @@ const Auth = () => {
   return (
     <>
       <Header />
-      <div id="hero" className="flex flex-col  py-5 min-h-dvh  bg-top">
-        <div className="container flex-1  flex flex-col gap-6 items-center md:justify-around md:flex-row md:gap-8  mx-auto">
+      {/* CHANGED: div -> main landmark */}
+      <main id="hero" className="relative isolate flex flex-col py-5 min-h-dvh">
+        <img
+          src="/images/hero-1280.webp"
+          srcSet="/images/hero-768.webp 768w, /images/hero-1280.webp 1280w"
+          sizes="100vw"
+          alt=""
+          width={1280}
+          height={1024}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-top"
+        />
+        <div className="container px-2 flex-1 flex flex-col gap-6 items-center md:justify-around md:flex-row md:gap-8 mx-auto">
           <HeroPage />
-          <div className="flex-1  min-w-0 rounded">
-            <div className="rounded-lg shadow-md p-6 py-8 max-w-100 mx-auto text-white bg-[#192233]">
+          <div className="flex-1 min-w-0 rounded w-full">
+            {/* CHANGED: min-h reserves space so the card doesn't shift layout while Clerk loads */}
+            <div className="rounded-lg shadow-md p-6 py-8 max-w-100 mx-auto text-white bg-[#192233] min-h-[520px]">
               {isLogin ? (
                 <SignIn
                   appearance={{
@@ -62,23 +75,23 @@ const Auth = () => {
 
               <div className="text-center mt-4">
                 {isLogin ? (
-                  <p className="text-sm">
+                  <p className="text-sm text-slate-200">
                     {t("auth.noAccount")}{" "}
                     <button
                       type="button"
                       onClick={() => setIsLogin(false)}
-                      className="text-blue-600 hover:underline"
+                      className="text-sky-300 underline underline-offset-2 hover:text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
                     >
                       {t("auth.signUp")}
                     </button>
                   </p>
                 ) : (
-                  <p className="text-sm">
+                  <p className="text-sm text-slate-200">
                     {t("auth.haveAccount")}{" "}
                     <button
                       type="button"
                       onClick={() => setIsLogin(true)}
-                      className="text-blue-600 hover:underline"
+                      className="text-sky-300 underline underline-offset-2 hover:text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
                     >
                       {t("auth.signIn")}
                     </button>
@@ -88,11 +101,9 @@ const Auth = () => {
             </div>
           </div>
         </div>
-
-      </div>
+      </main>
       <Footer />
     </>
-
   );
 };
 

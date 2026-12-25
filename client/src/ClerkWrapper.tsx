@@ -1,13 +1,10 @@
-
 import { BrowserRouter } from 'react-router-dom'
 import './i18n.ts';
 import { ClerkProvider } from '@clerk/clerk-react'
-import { frFR , arSA , enUS} from '@clerk/localizations'
+import { enUS } from '@clerk/localizations'
 import { useTranslation } from 'react-i18next';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import App from './App.tsx'
-
-
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
@@ -15,19 +12,14 @@ if (!PUBLISHABLE_KEY) {
   throw new Error("Missing Publishable Key")
 }
 
-const localizationMap = {
-  'en': enUS,
-  'fr': frFR,
-  'ar': arSA,
-};
+type ClerkLocalization = typeof enUS;
 
 export default function ClerkWrapper() {
   const { i18n } = useTranslation();
-  const currentLocale =
-    localizationMap[i18n.language as keyof typeof localizationMap] || enUS;
+  const [localization, setLocalization] = useState<ClerkLocalization>(enUS);
 
   useEffect(() => {
-    // Set direction on <html> whenever language changes
+    
     document.documentElement.setAttribute(
       "dir",
       i18n.language === "ar" ? "rtl" : "ltr"
@@ -38,9 +30,22 @@ export default function ClerkWrapper() {
     );
   }, [i18n.language]);
 
+  useEffect(() => {
+    // Load fr/ar Clerk localizations on demand instead of bundling all three.
+    let cancelled = false;
+    if (i18n.language === 'fr') {
+      import('@clerk/localizations/fr-FR').then((m) => { if (!cancelled) setLocalization(m.frFR); });
+    } else if (i18n.language === 'ar') {
+      import('@clerk/localizations/ar-SA').then((m) => { if (!cancelled) setLocalization(m.arSA); });
+    } else {
+      setLocalization(enUS);
+    }
+    return () => { cancelled = true; };
+  }, [i18n.language]);
+
   return (
     <ClerkProvider
-      localization={currentLocale}
+      localization={localization}
       publishableKey={PUBLISHABLE_KEY}
       afterSignOutUrl={"/auth"}
     >
@@ -50,7 +55,3 @@ export default function ClerkWrapper() {
     </ClerkProvider>
   );
 }
-
-
-
-

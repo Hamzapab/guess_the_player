@@ -1,23 +1,25 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { useAuth } from "@clerk/clerk-react";   
+import { useAuth } from "@clerk/clerk-react";
 import { useSocketStore } from './store/socketStore';
 
 import ProtectedRoute from './components/ProtectedRoute';
-import Home from './pages/Home';
 import Auth from './pages/Auth';
-import { HowToPlay } from './pages/HowToPlay';
-import { GameRoom } from './pages/GameRoom';
-import Leaderboard from './pages/Leaderboard';
 import './App.css';
 import { useTranslation } from 'react-i18next';
 
+// load only when the user opens the page.
+const Home = lazy(() => import('./pages/Home'));
+const HowToPlay = lazy(() => import('./pages/HowToPlay').then((m) => ({ default: m.HowToPlay })));
+const GameRoom = lazy(() => import('./pages/GameRoom').then((m) => ({ default: m.GameRoom })));
+const Leaderboard = lazy(() => import('./pages/Leaderboard'));
+
 function App() {
-  const { isSignedIn ,getToken , userId} = useAuth();            
+  const { isSignedIn, getToken, userId } = useAuth();
   const { connect, disconnect, isConnected } = useSocketStore();
   const { t } = useTranslation();
 
- useEffect(() => {
+  useEffect(() => {
     const setupSocket = async () => {
       if (isSignedIn) {
         const token = await getToken();
@@ -35,17 +37,20 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-100 text-gray-900 relative">
-      <Routes>
-        <Route path="/auth" element={<Auth />} />
-        <Route path="/how-to-play" element={<HowToPlay />} />
-        <Route path="/leaderboard" element={<Leaderboard currentUserId={userId}/>} />
-        
-        {/* Protected Section */}
-        <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/game/:roomId" element={<GameRoom />} />
-        </Route>
-      </Routes>
+      {/* Suspense wraps Routes because lazy pages load async */}
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/how-to-play" element={<HowToPlay />} />
+          <Route path="/leaderboard" element={<Leaderboard currentUserId={userId} />} />
+
+          {/* Protected Section */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/game/:roomId" element={<GameRoom />} />
+          </Route>
+        </Routes>
+      </Suspense>
 
       {/* Connection Indicator */}
       {isSignedIn && (

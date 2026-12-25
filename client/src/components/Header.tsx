@@ -1,25 +1,22 @@
-import { useUser  , useAuth , useClerk} from "@clerk/clerk-react";
+import { useUser, useAuth, useClerk } from "@clerk/clerk-react";
 import { useState, useRef, useEffect } from "react";
-import { User, LogOut , Settings, Podium } from "lucide-react";
+import { User, LogOut, Settings, Podium } from "lucide-react";
 import LanguageDropdown from "../components/LanguageToggle";
-import logo from "../assets/logo.png";
-import { useNavigate } from 'react-router-dom';
+import logo from "../assets/optimized/logo.webp";
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-
 
 // Profile page
 const UserProfile = () => {
   const { user } = useUser();
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const { i18n } = useTranslation();
   const { signOut } = useAuth();
   const { openUserProfile } = useClerk();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
- 
-  
 
-  const dropSide = i18n.language === 'en' || i18n.language === 'fr'  ? 'right-0' : 'left-0'
+  const dropSide = i18n.language === 'en' || i18n.language === 'fr' ? 'right-0' : 'left-0'
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -49,20 +46,23 @@ const UserProfile = () => {
         className="w-8 h-8 rounded-full overflow-hidden bg-[#192233] flex items-center justify-center shrink-0 cursor-pointer"
         aria-haspopup="true"
         aria-expanded={isOpen}
+        aria-label={t("auth.profile")}
       >
         {user?.imageUrl ? (
           <img
             src={user.imageUrl}
-            alt={user.fullName ?? t("ui.userAvatar")}
+            alt=""
+            width={32}
+            height={32}
             className="w-full h-full object-cover"
           />
         ) : (
-          <User className="w-4 h-4 text-[#92A4C9]" />
+          <User className="w-4 h-4 text-slate-200" aria-hidden="true" />
         )}
       </button>
 
       {isOpen && (
-        <div className={`absolute ${dropSide}  mt-2 w-48 rounded-md bg-[#192233] shadow-lg py-1 z-50 border border-white/10`}>
+        <div className={`absolute ${dropSide} mt-2 w-48 rounded-md bg-[#192233] shadow-lg py-1 z-50 border border-white/10`}>
           <p className="px-4 py-2 text-sm text-white truncate">
             {user?.fullName ?? user?.username ?? t("ui.user")}
           </p>
@@ -70,17 +70,17 @@ const UserProfile = () => {
           <button
             type="button"
             onClick={handleOpenProfile}
-            className="w-full flex items-center gap-2 px-4 py-2 text-sm text-[#92A4C9] hover:bg-white/5 hover:text-white cursor-pointer"
+            className="w-full flex items-center gap-2 px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-white cursor-pointer"
           >
-            <Settings className="w-4 h-4" />
+            <Settings className="w-4 h-4" aria-hidden="true" />
             {t("auth.profile")}
           </button>
           <button
             type="button"
             onClick={handleSignOut}
-            className="w-full flex items-center gap-2 px-4 py-2 text-sm text-[#92A4C9] hover:bg-white/5 hover:text-white cursor-pointer"
+            className="w-full flex items-center gap-2 px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-white cursor-pointer"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-4 h-4" aria-hidden="true" />
             {t("auth.signOut")}
           </button>
         </div>
@@ -93,34 +93,30 @@ const UserProfile = () => {
 export const Header = () => {
   const { t } = useTranslation();
   const { isSignedIn } = useUser();
-  const navigate = useNavigate();
+  const location = useLocation();
 
-   const isLeaderboard = location.pathname === "/leaderboard";
+  const isLeaderboard = location.pathname === "/leaderboard";
 
   return (
-    <div className=" bg-[#020617]/40 border-b border-[#1E293B]/80 text-white  shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.5)]">
-      <div className="container flex justify-between mx-auto py-2">
-        <div className="flex  items-center gap-2">
-          <img src={logo} alt={t("header.title")} />
-          <h1 className="hidden md:block">{t("header.title")}</h1>
-        </div>
-        <div className="flex  items-center gap-4 text-xs ">
-          <LanguageDropdown/>
+    <header className="bg-[#020617] border-b border-[#1E293B] text-white shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.5)]">
+      <div className="container max-w-7xl flex justify-between mx-auto py-2 px-4">
+        <Link to="/" className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded" aria-label={t("header.title")}>
+          <img src={logo} alt="" width={50} height={45} />
+          <span className="hidden md:block font-semibold">{t("header.title")}</span>
+        </Link>
+        <nav aria-label="Primary" className="flex items-center gap-4 text-xs">
+          <LanguageDropdown />
 
-          <a
-            className="cursor-pointer flex items-center justify-center gap-1.5"
-            onClick={() => navigate(isLeaderboard ? "/" : "/leaderboard")}
+          <Link
+            to={isLeaderboard ? "/" : "/leaderboard"}
+            className="flex items-center justify-center gap-1.5 text-slate-100 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded px-1 py-1"
           >
-            {isLeaderboard ?  "" : <Podium  className="text-amber-300" size={18}/>}
-           
+            {isLeaderboard ? "" : <Podium className="text-amber-300" size={18} aria-hidden="true" />}
             {isLeaderboard ? t("header.home") : t("header.leaderboard")}
-          </a>
-          {/* <button className="bg-blue-500 py-1 px-4 rounded-md text-xs cursor-pointer">
-            {t("header.guest")}
-          </button> */}
+          </Link>
           {isSignedIn && <UserProfile />}
-        </div>
+        </nav>
       </div>
-    </div>
+    </header>
   )
 }

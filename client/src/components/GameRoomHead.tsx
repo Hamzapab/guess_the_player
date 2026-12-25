@@ -1,6 +1,6 @@
 import { useState } from 'react';  
 import { LogOut } from 'lucide-react';
-import logo from "../assets/logo.png";    
+import logo from "../assets/optimized/logo.webp";
 import { useTranslation } from 'react-i18next';
 import { useSocketStore } from '../store/socketStore';
 import { useNavigate } from 'react-router-dom';
@@ -31,7 +31,7 @@ export const GameRoomHeader = () => {
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-blue-600/20">
-            <img src={logo} alt={t("header.title")} />
+            <img src={logo} alt={t("header.title")} width={50} height={45} />
           </div>
 
           <div>
