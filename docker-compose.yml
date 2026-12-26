@@ -88,15 +88,17 @@ services:
     container_name: guess_player_nginx
     ports:
       - "80:80"
+      - "443:443"
     volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx.https.conf:/etc/nginx/nginx.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
       frontend:
         condition: service_started
       backend:
         condition: service_healthy
     networks:
-      - game_net
+    - game_net
 
 volumes:
   redis_data:
