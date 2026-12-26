@@ -48,11 +48,11 @@ const Auth = () => {
           decoding="async"
           className="absolute inset-0 -z-10 h-full w-full object-cover object-top"
         />
-        <div className="container px-2 flex-1 flex flex-col gap-6 items-center md:justify-around md:flex-row md:gap-8 mx-auto">
+        <div className="container max-w-7xl px-2 flex-1 flex flex-col gap-6 items-center md:justify-around md:flex-row md:gap-8 mx-auto">
           <HeroPage />
           <div className="flex-1 min-w-0 rounded w-full">
             {/* CHANGED: min-h reserves space so the card doesn't shift layout while Clerk loads */}
-            <div className="rounded-lg shadow-md p-6 py-8 max-w-100 mx-auto text-white bg-[#192233] min-h-[520px]">
+            <div className="rounded-lg shadow-md p-6 py-8 max-w-100 mx-auto text-white bg-[#192233]">
               {isLogin ? (
                 <SignIn
                   appearance={{

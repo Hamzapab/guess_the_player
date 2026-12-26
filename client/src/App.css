@@ -74,7 +74,11 @@ body{
   margin: 0 1px;
 }
 
-.cl-formFieldInput::placeholder {
+.cl-headerTitle{
+  color: white !important;
+}
+
+.cl-formFieldInfoText, .cl-formFieldInput::placeholder {
   color: #92A4C9;
 }
 .cl-identityPreview{
