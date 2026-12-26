@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useUser, useAuth } from "@clerk/clerk-react";
+import { useUser, useAuth } from "@clerk/react";
 import {toast , Toaster} from 'react-hot-toast'; 
 import { createGame , roomExists } from '../api/gameApi';
 import { Header } from "../components/Header";

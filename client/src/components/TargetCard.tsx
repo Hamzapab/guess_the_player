@@ -1,6 +1,6 @@
 import { useGameStore } from '../store/useGameStore';
 import { useSocketStore } from '../store/socketStore';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from "@clerk/react";
 import { User, Shield, Trophy, Clock } from "lucide-react";
 import { capitalizeName } from '../utils/capitalizeName';
 import { useTranslation } from 'react-i18next';

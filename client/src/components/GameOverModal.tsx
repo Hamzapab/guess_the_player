@@ -1,6 +1,6 @@
 import { Trophy, Frown, Home, Sparkles, TrendingDown, TrendingUp } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from "@clerk/react";
 import { useTranslation } from 'react-i18next';
 import { calculatePointsEarned } from '../utils/calculeGamePoints';
 import { getMyStats } from "../api/gameApi";

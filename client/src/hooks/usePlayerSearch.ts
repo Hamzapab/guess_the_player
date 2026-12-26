@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from "@clerk/react";
 import { fetchPlayers } from '../api/gameApi';
 import { useDebouncedValue } from './useDebouncedValue';
 import type { Player } from '../components/SniperGuess';

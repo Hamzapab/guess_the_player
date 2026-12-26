@@ -1,5 +1,5 @@
 import { useGameStore } from '../store/useGameStore';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from "@clerk/react";
 import { HelpCircle, Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

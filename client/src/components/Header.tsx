@@ -1,4 +1,4 @@
-import { useUser, useAuth, useClerk } from "@clerk/clerk-react";
+import { useUser, useAuth, useClerk } from "@clerk/react";
 import { useState, useRef, useEffect } from "react";
 import { User, LogOut, Settings, Podium } from "lucide-react";
 import LanguageDropdown from "../components/LanguageToggle";

@@ -1,5 +1,5 @@
 import { useGameStore } from '../store/useGameStore';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from "@clerk/react";
 import {  Clock } from "lucide-react";
 import PlayerCard from './mobilePlayer';
 import { useTranslation } from 'react-i18next';

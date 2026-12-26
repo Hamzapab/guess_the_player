@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CheckCircle, XCircle, Mic, Send, ThumbsUp , ThumbsDown , Target} from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/react";
 import { submitQuestion, submitAnswer } from '../store/gameActions';
 import { useTranslation } from 'react-i18next';
 

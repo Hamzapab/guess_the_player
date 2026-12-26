@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useGameStore } from '../store/useGameStore';
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/react";
 import { Heart, Lock , Target} from 'lucide-react';
 import { submitFinalGuess } from '../store/gameActions';
 import { usePlayerSearch } from '../hooks/usePlayerSearch';

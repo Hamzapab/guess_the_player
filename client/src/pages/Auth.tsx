@@ -1,4 +1,4 @@
-import { SignIn, SignUp } from "@clerk/clerk-react";
+import { SignIn, SignUp } from "@clerk/react";
 import { useState } from "react";
 import lovedbyfan from "../assets/optimized/lovedbyfan.webp";
 import { useTranslation } from 'react-i18next';

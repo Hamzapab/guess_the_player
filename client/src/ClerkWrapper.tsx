@@ -1,6 +1,6 @@
 import { BrowserRouter } from 'react-router-dom'
 import './i18n.ts';
-import { ClerkProvider } from '@clerk/clerk-react'
+import { ClerkProvider } from "@clerk/react"
 import { enUS } from '@clerk/localizations'
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
