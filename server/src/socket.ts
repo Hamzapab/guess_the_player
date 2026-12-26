@@ -22,6 +22,8 @@ let matchmakingQueue: { socket: Socket; userId: string }[] = [];
 
 export const initializeSocket = (httpServer: HttpServer) => {
   const io = new Server(httpServer, {
+    // Voice notes: 30s Opus is ~120 KB; allow headroom over the 1 MB default.
+    maxHttpBufferSize: 2 * 1024 * 1024,
     cors: {
       origin: '*',
       methods: ['GET', 'POST'],

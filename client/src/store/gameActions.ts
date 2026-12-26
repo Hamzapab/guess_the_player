@@ -70,6 +70,24 @@ export const submitQuestion = (text: string) => {
   socket.emit('submit_question', { roomId, text });
 };
 
+/**
+ * Send a voice-note question (raw audio, no transcription)
+ */
+export const submitVoiceQuestion = async (blob: Blob, duration: number) => {
+  const socket = useSocketStore.getState().socket;
+  const roomId = useGameStore.getState().roomId;
+
+  if (!socket || !roomId) return console.error('Missing socket or roomId');
+
+  const audio = await blob.arrayBuffer();
+  socket.emit('submit_voice_question', {
+    roomId,
+    audio,
+    mimeType: blob.type,
+    duration,
+  });
+};
+
 // Get Target Card
 
 export const getMyCard = ( roomId : string) =>{
