@@ -146,6 +146,9 @@
      "voiceExpired": "Voice note expired",
      "micDenied": "Microphone access denied. Allow it in your browser settings.",
      "voiceTooShort": "Too short — hold the mic and speak.",
+     "clickToSend": "Click the arrow to send",
+     "sendVoice": "Send voice question",
+     "cancelRecording": "Cancel recording",
      "waitingForAnswer": "Waiting for opponent to answer...",
      "opponentThinking": "Opponent is thinking..."
    },
@@ -154,6 +157,8 @@
      "remainingLives": "{{count}} remaining lives",
      "description": "Think you know who they are playing as? Search the master listing and lock it in.",
      "confirmGuess": "Are you absolutely sure it's {{player}}? An incorrect guess will cost 1 life!",
+     "confirmButton": "Confirm guess",
+     "cancelButton": "Cancel",
      "playerPlaceholder": "Type player name...",
      "fireGuess": "Fire final guess",
      "locked": "Locked until your attack turn.",

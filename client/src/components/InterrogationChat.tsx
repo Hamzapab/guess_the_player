@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { CheckCircle, XCircle, Mic, Send, ThumbsUp , ThumbsDown , Target} from 'lucide-react';
+import { CheckCircle, XCircle, Mic, Send, ArrowUp, X, ThumbsUp , ThumbsDown , Target} from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { useUser } from "@clerk/react";
 import { submitQuestion, submitAnswer, submitVoiceQuestion } from '../store/gameActions';
@@ -17,11 +17,12 @@ export const InterrogationChat: React.FC = () => {
   
   const { t } = useTranslation();
 
-  // ---- Voice notes (Messenger-style: hold mic, release to send) ----
+  // ---- Voice notes: PC click mic -> arrow to send; mobile hold to talk ----
   const MAX_VOICE_SECONDS = 30;
   const [isRecording, setIsRecording] = useState(false);
   const [recordSeconds, setRecordSeconds] = useState(0);
   const [willCancel, setWillCancel] = useState(false);
+  const [recordMode, setRecordMode] = useState<'hold' | 'toggle' | null>(null);
   const [voiceError, setVoiceError] = useState('');
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -43,9 +44,10 @@ export const InterrogationChat: React.FC = () => {
     setIsRecording(false);
     setRecordSeconds(0);
     setWillCancel(false);
+    setRecordMode(null);
   };
 
-  const startRecording = async (clientX: number) => {
+  const startRecording = async (clientX: number, mode: 'hold' | 'toggle') => {
     if (!isVoiceSupported || isRecording) return;
     setVoiceError('');
     pressXRef.current = clientX;
@@ -73,6 +75,7 @@ export const InterrogationChat: React.FC = () => {
         void submitVoiceQuestion(blob, duration);
       };
       recorderRef.current = recorder;
+      setRecordMode(mode);
       startedAtRef.current = Date.now();
       recorder.start();
       setIsRecording(true);
@@ -99,15 +102,23 @@ export const InterrogationChat: React.FC = () => {
 
   const handleMicPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
-    void startRecording(e.clientX);
+    // PC (mouse/pen): click mic to start, click the up-arrow to send.
+    if (isRecording && recordMode === 'toggle') {
+      stopRecording(false);
+      return;
+    }
+    if (isRecording) return;
+    const mode = e.pointerType === 'touch' ? 'hold' : 'toggle';
+    if (mode === 'hold') e.currentTarget.setPointerCapture(e.pointerId);
+    void startRecording(e.clientX, mode);
   };
   const handleMicPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (!isRecording) return;
+    if (!isRecording || recordMode !== 'hold') return;
     setWillCancel(pressXRef.current - e.clientX > 80); // slide left to cancel
   };
   const handleMicPointerUp = () => {
-    if (isRecording) stopRecording(willCancel);
+    // Mobile only: releasing sends (or cancels if slid left). PC waits for arrow click.
+    if (isRecording && recordMode === 'hold') stopRecording(willCancel);
   };
 
   const history = useGameStore((state) => state.history);
@@ -259,16 +270,26 @@ export const InterrogationChat: React.FC = () => {
                 onPointerDown={handleMicPointerDown}
                 onPointerMove={handleMicPointerMove}
                 onPointerUp={handleMicPointerUp}
-                onPointerCancel={() => isRecording && stopRecording(true)}
+                onPointerCancel={() => isRecording && recordMode === 'hold' && stopRecording(true)}
                 onContextMenu={(e) => e.preventDefault()}
-                aria-label={t('chat.holdToRecord')}
+                aria-label={isRecording && recordMode === 'toggle' ? t('chat.sendVoice') : t('chat.holdToRecord')}
                 aria-pressed={isRecording}
                 className={`flex items-center justify-center px-3 rounded-lg border transition-colors touch-none select-none ${isRecording
                   ? 'bg-red-600 border-red-500 text-white animate-pulse scale-110'
                   : 'bg-gray-900 border-gray-700 text-gray-300 hover:text-white hover:border-blue-500'
                   }`}
               >
-                <Mic size={18} />
+                {isRecording && recordMode === 'toggle' ? <ArrowUp size={18} /> : <Mic size={18} />}
+              </button>
+            )}
+            {isRecording && recordMode === 'toggle' && (
+              <button
+                type="button"
+                onClick={() => stopRecording(true)}
+                aria-label={t('chat.cancelRecording')}
+                className="flex items-center justify-center px-3 rounded-lg border bg-gray-900 border-gray-700 text-red-400 hover:text-red-300 hover:border-red-500 transition-colors"
+              >
+                <X size={18} />
               </button>
             )}
 
@@ -286,7 +307,7 @@ export const InterrogationChat: React.FC = () => {
           <div className={`flex items-center justify-center gap-2 pt-2 text-sm ${willCancel ? 'text-red-400' : 'text-gray-300'}`} aria-live="polite">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
             <span className="tabular-nums">{t('chat.recording')} {Math.floor(recordSeconds / 60)}:{String(Math.floor(recordSeconds % 60)).padStart(2, '0')}</span>
-            <span>· {willCancel ? t('chat.slideToCancel') : t('chat.releaseToSend')}</span>
+            <span>· {recordMode === 'toggle' ? t('chat.clickToSend') : willCancel ? t('chat.slideToCancel') : t('chat.releaseToSend')}</span>
           </div>
         )}
         {isMyTurn && !isPending && voiceError && !isRecording && (

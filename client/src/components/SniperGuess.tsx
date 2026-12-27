@@ -5,6 +5,7 @@ import { Heart, Lock , Target} from 'lucide-react';
 import { submitFinalGuess } from '../store/gameActions';
 import { usePlayerSearch } from '../hooks/usePlayerSearch';
 import { useTranslation } from 'react-i18next';
+import toast from 'react-hot-toast';
 
 
 export interface Player {
@@ -72,11 +73,31 @@ export const SniperGuess: React.FC = () => {
     e.preventDefault();
     if (!selectedPlayer) return;
 
-    if (window.confirm(t("sniper.confirmGuess", { player: selectedPlayer.name }))) {
-      submitFinalGuess(selectedPlayer._id,selectedPlayer.name);
-      setSearchTerm('');
-      setSelectedPlayer(null);
-    }
+    const player = selectedPlayer;
+    toast((tst) => (
+      <div className="flex flex-col gap-2">
+        <p className="text-sm">{t("sniper.confirmGuess", { player: player.name })}</p>
+        <div className="flex gap-2 justify-end">
+          <button
+            onClick={() => toast.dismiss(tst.id)}
+            className="px-3 py-1 rounded-lg bg-gray-700 text-gray-200 text-sm hover:bg-gray-600 transition-colors"
+          >
+            {t("sniper.cancelButton")}
+          </button>
+          <button
+            onClick={() => {
+              toast.dismiss(tst.id);
+              submitFinalGuess(player._id, player.name);
+              setSearchTerm('');
+              setSelectedPlayer(null);
+            }}
+            className="px-3 py-1 rounded-lg bg-red-600 text-white text-sm font-bold hover:bg-red-500 transition-colors"
+          >
+            {t("sniper.confirmButton")}
+          </button>
+        </div>
+      </div>
+    ), { id: 'confirm-final-guess', duration: 15000 });
   };
 
   return (
