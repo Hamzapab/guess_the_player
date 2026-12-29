@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import Game from '../models/Game.js';
 import Player from '../models/Player.js';
 import User from '../models/User.js';
+import VoiceNote from '../models/VoiceNote.js';
 import { handleMatchCompletion } from '../services/handleMatchCompletion.js';
 import { countQuestionsUsed } from '../utils/countRounds.js';
 
@@ -178,6 +179,66 @@ export const registerGameHandlers = (
     } catch (error) {
       console.error('Error submitting question:', error);
       socket.emit('error', { message: 'Failed to submit question.' });
+    }
+  });
+
+  // Voice question (Messenger-style voice note, no transcription)
+  socket.on('submit_voice_question', async (
+    { roomId, audio, mimeType, duration }:
+    { roomId: string; audio: ArrayBuffer; mimeType: string; duration: number }
+  ) => {
+    try {
+      const game = await Game.findOne({ roomId });
+      if (!game || game.status !== 'active') return;
+
+      const currentUserId = user?.userId;
+      if (game.currentTurn !== currentUserId) {
+        socket.emit('error', { message: 'It is not your turn to ask a question!' });
+        return;
+      }
+
+      const allowedMime = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav'];
+      const baseMime = (mimeType || '').split(';')[0].trim().toLowerCase();
+      const buffer = Buffer.from(audio);
+      if (!allowedMime.includes(baseMime) || buffer.length === 0 || buffer.length > 1.5 * 1024 * 1024) {
+        socket.emit('error', { message: 'Invalid voice note.' });
+        return;
+      }
+      const safeDuration = Math.min(31, Math.max(0, Number(duration) || 0));
+
+      const note = await VoiceNote.create({
+        roomId,
+        playerId: currentUserId,
+        mimeType: baseMime,
+        duration: safeDuration,
+        data: buffer,
+      });
+
+      const newHistoryItem = {
+        id: randomUUID(),
+        action: 'question',
+        playerId: currentUserId,
+        timestamp: new Date(),
+        details: {
+          voiceId: note._id.toString(),
+          duration: safeDuration,
+          mimeType: baseMime,
+          answer: 'pending'
+        }
+      };
+
+      game.history.push(newHistoryItem);
+      await game.save();
+
+      io.to(roomId).emit('question_received', {
+        question: newHistoryItem,
+        message: 'Opponent asked a voice question. Waiting for answer...'
+      });
+
+      clearRoomTimer(roomId);
+    } catch (error) {
+      console.error('Error submitting voice question:', error);
+      socket.emit('error', { message: 'Failed to submit voice question.' });
     }
   });
 

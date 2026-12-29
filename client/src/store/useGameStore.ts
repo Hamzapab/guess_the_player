@@ -7,7 +7,10 @@ export interface HistoryItem {
   playerId: string;
   timestamp: Date;
   details: {
-    text?: string;          
+    text?: string;
+    voiceId?: string;
+    duration?: number;
+    mimeType?: string;
     answer?: 'pending' | 'yes' | 'no';
     guessedPlayerId?: string; 
     guessedPlayer: string; 
