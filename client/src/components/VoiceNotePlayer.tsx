@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause } from 'lucide-react';
-import { useAuth } from '@clerk/react';
+import { useApiToken } from '../hooks/useCurrentUser';
 import { useTranslation } from 'react-i18next';
 
 interface Props {
@@ -16,7 +16,7 @@ const formatTime = (seconds: number) => {
 };
 
 export const VoiceNotePlayer: React.FC<Props> = ({ voiceId, duration = 0 }) => {
-  const { getToken } = useAuth();
+  const getToken = useApiToken();
   const { t } = useTranslation();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);

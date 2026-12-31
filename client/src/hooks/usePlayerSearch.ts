@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAuth } from "@clerk/react";
+import { useApiToken } from './useCurrentUser';
 import { fetchPlayers } from '../api/gameApi';
 import { useDebouncedValue } from './useDebouncedValue';
 import type { Player } from '../components/SniperGuess';
@@ -9,7 +9,7 @@ const MIN_QUERY_LENGTH = 2;
 
 export function usePlayerSearch(searchTerm: string, enabled = true) {
   const { t } = useTranslation();
-  const { getToken } = useAuth();
+  const getToken = useApiToken();
   const [players, setPlayers] = useState<Player[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

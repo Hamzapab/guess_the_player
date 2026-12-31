@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useGameStore } from '../store/useGameStore';
-import { useUser } from "@clerk/react";
+import { useCurrentUser } from '../hooks/useCurrentUser';
 import { Heart, Lock , Target} from 'lucide-react';
 import { submitFinalGuess } from '../store/gameActions';
 import { usePlayerSearch } from '../hooks/usePlayerSearch';
@@ -41,8 +41,8 @@ export const SniperGuess: React.FC = () => {
   const lastHistoryItem = history[history.length - 1];
   const isPending = lastHistoryItem?.details.answer === 'pending';
 
-  const { user } = useUser();
-  const localUserId = user?.id;
+  const currentUser = useCurrentUser();
+  const localUserId = currentUser.id;
 
  const myLives = localUserId ? (lives[localUserId] ?? 3) : 3;
   

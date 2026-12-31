@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { verifyToken } from "@clerk/backend";
+import { verifyGuestToken } from "../utils/guestToken.js";
 
 export interface AuthRequest extends Request {
   user?: {
@@ -12,6 +13,13 @@ export const authMwr = async (req: AuthRequest, res: Response, next: NextFunctio
 
   if (!token) {
     res.status(401).json({ message: "No token, authorization denied" });
+    return;
+  }
+
+  const guest = verifyGuestToken(token);
+  if (guest) {
+    req.user = { clerkId: guest.userId };
+    next();
     return;
   }
 

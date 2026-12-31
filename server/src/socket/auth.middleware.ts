@@ -1,5 +1,6 @@
 import { Server, Socket } from 'socket.io';
 import { verifyToken } from '@clerk/backend';
+import { verifyGuestToken } from '../utils/guestToken.js';
 
 export const registerAuthMiddleware = (io: Server) => {
   io.use(async (socket: Socket, next) => {
@@ -8,6 +9,13 @@ export const registerAuthMiddleware = (io: Server) => {
 
     if (!token) {
       return next(new Error('Authentication error'));
+    }
+
+    const guest = verifyGuestToken(token);
+    if (guest) {
+      socket.data.user = { userId: guest.userId };
+      next();
+      return;
     }
 
     try {
