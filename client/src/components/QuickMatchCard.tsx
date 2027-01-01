@@ -3,6 +3,7 @@ import { Zap, Users, Search, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next'; 
 import { useSocketStore } from '../store/socketStore';
 import { useNavigate } from 'react-router-dom';
+import { trackEvent } from '../utils/analytics';
 
 
 interface QuickMatchCard {
@@ -26,6 +27,7 @@ export const QuickMatchCard: React.FC<QuickMatchCard> = ({
     const handleMatchFound = (data: { roomId: string }) => {
       // console.log('Match found! Room ID:', data.roomId);
 
+      trackEvent('match_found');
       navigate(`/game/${data.roomId}`);
       
       // 1. Close the searching modal
@@ -47,6 +49,7 @@ export const QuickMatchCard: React.FC<QuickMatchCard> = ({
   const handleStartSearch = () => {
     if (!socket) return;
     setIsSearching(true);
+    trackEvent('quick_match_search');
     socket.emit('join_matchmaking');
   };
 
