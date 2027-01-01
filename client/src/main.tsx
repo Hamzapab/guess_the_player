@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import ClerkWrapper from './ClerkWrapper'
 import '@fontsource-variable/lexend'
 import './index.css'
+import { initAnalytics } from './utils/analytics'
+
+initAnalytics()
 
 
 
