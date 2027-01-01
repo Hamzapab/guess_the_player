@@ -18,7 +18,7 @@ export const GameRoomHeader = () => {
   const handleConfirmQuit = () => {
     if (socket) {
       quitGame();
-      navigate("/")
+      navigate('/', { replace: true });
     }
   };
 

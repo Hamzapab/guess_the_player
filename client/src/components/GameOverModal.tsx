@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { calculatePointsEarned } from '../utils/calculeGamePoints';
 import { getMyStats } from "../api/gameApi";
 import { useEffect , useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 
 type Stats = {
@@ -24,7 +25,7 @@ export const GameOverModal = () => {
     state.history.length > 0 ? state.history[state.history.length - 1].action : null
   );
 
-  const setRoomState = useGameStore((state) => state.setRoomState);
+  const navigate = useNavigate();
 
   const isFinished = status === 'finished';
 
@@ -85,8 +86,9 @@ export const GameOverModal = () => {
   const pointsEarned = calculatePointsEarned(gameQst, isWinner)
 
   const handleGoHome = () => {
-    setRoomState({ roomId: null, status: null, myTargetCard: null, winnerId: null });
-    window.location.href = '/';
+    // Navigate first, reset later (Home does it on mount). Resetting here
+    // unmounts this modal and flashes the game room for a frame.
+    navigate('/', { replace: true });
   };
 
   let winText;
