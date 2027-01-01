@@ -102,6 +102,25 @@ const Auth = () => {
           </div>
         </div>
       </main>
+      <section className="bg-[#0b1220] text-slate-300 px-4 py-12">
+        <div className="max-w-3xl mx-auto space-y-8">
+          <div>
+            <h2 className="text-2xl font-bold text-white mb-3">{t("seo.aboutTitle")}</h2>
+            <p className="leading-relaxed">{t("seo.aboutBody")}</p>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold text-white mb-3">{t("seo.faqTitle")}</h2>
+            <div className="space-y-4">
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n}>
+                  <h3 className="font-semibold text-white">{t(`seo.q${n}`)}</h3>
+                  <p className="text-slate-400 leading-relaxed">{t(`seo.a${n}`)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
       <Footer />
     </>
   );

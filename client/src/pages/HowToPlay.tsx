@@ -8,9 +8,15 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Header } from '../components/Header';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export const HowToPlay = () => {
   const { t } = useTranslation();
+  usePageMeta(
+    'How to Play Guess The Player — Rules & Scoring',
+    'Learn how Guess The Player works: secret footballers, yes/no questions by text or voice, lives, points and winning the 1v1 duel.',
+    '/how-to-play'
+  );
 
   return (
     <div className='min-h-screen bg-slate-950 text-slate-300'>

@@ -1,4 +1,17 @@
 {
+  "seo": {
+    "aboutTitle": "What is Guess The Player?",
+    "aboutBody": "Guess The Player (PitchGuess FC) is a free online 1v1 football guessing game. You and your opponent each receive a secret footballer. Take turns asking yes/no questions — by text or voice note — about nationality, club, position and more, then guess the secret player before your opponent guesses yours. Play Quick Match against online players or create a private room and challenge a friend with a room code. No download needed, and guest mode lets you play instantly without an account.",
+    "faqTitle": "Frequently asked questions",
+    "q1": "Is Guess The Player free?",
+    "a1": "Yes. It is completely free in your browser, with no download and no account required thanks to guest mode.",
+    "q2": "How do I play with a friend?",
+    "a2": "Create a private room and share the room code, or press Quick Match to be paired with another online player automatically.",
+    "q3": "Can I ask questions with my voice?",
+    "a3": "Yes — send voice-note questions in English, French, Arabic or any language, or type them as text.",
+    "q4": "How does scoring work?",
+    "a4": "Win with fewer questions to earn more points (50, 30 or 25). A loss costs 5 points. Daily, monthly and all-time leaderboards track the best players."
+  },
   "report": {
     "button": "Report",
     "title": "Report a problem",
