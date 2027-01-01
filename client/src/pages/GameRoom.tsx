@@ -19,6 +19,7 @@ import ConfirmQuitModal from "../components/ConfirmQuitModal";
 import { useNavigate } from 'react-router-dom';
 import { quitGame } from '../store/gameActions';
 import { useTranslation } from 'react-i18next';
+import { useApiToken } from '../hooks/useCurrentUser';
 
 
 
@@ -27,6 +28,7 @@ export const GameRoom: React.FC = () => {
   const [showQuitConfirm, setShowQuitConfirm] = useState(false);
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const getToken = useApiToken();
 
   useBlockBackNavigation(() => setShowQuitConfirm(true));
   
@@ -49,7 +51,7 @@ export const GameRoom: React.FC = () => {
     let cancelled = false;
 
     (async () => {
-      const result = await roomExists(roomId);
+      const result = await roomExists(roomId, await getToken());
       if (cancelled) return;
 
       if (result === 'not found') {

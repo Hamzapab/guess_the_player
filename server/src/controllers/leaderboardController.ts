@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import { redis } from '../config/redis.js';
 import { LeaderboardStats } from '../models/LeaderboardStats.js';
+import User from '../models/User.js';
+import { resolveDisplayName } from '../utils/displayName.js';
 
 export const getLeaderboard = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -55,6 +57,8 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
       });
 
       const statsMap = new Map(dbStats.map(stat => [stat.userId, stat]));
+      const userDocs = await User.find({ clerkId: { $in: userIds } }).select('clerkId username email imageUrl').lean();
+      const userMap = new Map(userDocs.map(u => [u.clerkId, u]));
 
       // Build the final structured leaderboard list preserving Redis sort order
       leaderboardData = userIds.map((uId, index) => {
@@ -62,8 +66,8 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
         return {
           rank: index + 1,
           userId: uId,
-          username: userDoc?.username || 'Unknown Player',
-          avatar: userDoc?.avatar || '',
+          username: resolveDisplayName(userMap.get(uId)?.username || userDoc?.username, userMap.get(uId)?.email, uId),
+          avatar: userMap.get(uId)?.imageUrl || userDoc?.avatar || '',
           points: scoreMap[uId] || 0,
           wins: (timeframe === 'daily'
             ? (userDoc?.daily?.currentDate === currentDate ? userDoc?.daily?.wins : 0)
@@ -98,11 +102,13 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
         .sort({ [sortField]: -1 })
         .limit(limit);
 
+      const mongoUserDocs = await User.find({ clerkId: { $in: mongoStats.map(d => d.userId) } }).select('clerkId username email imageUrl').lean();
+      const mongoUserMap = new Map(mongoUserDocs.map(u => [u.clerkId, u]));
       leaderboardData = mongoStats.map((doc, index) => ({
         rank: index + 1,
         userId: doc.userId,
-        username: doc.username,
-        avatar: doc.avatar,
+        username: resolveDisplayName(mongoUserMap.get(doc.userId)?.username || doc.username, mongoUserMap.get(doc.userId)?.email, doc.userId),
+        avatar: mongoUserMap.get(doc.userId)?.imageUrl || doc.avatar,
         points: (timeframe === 'daily' ? doc.daily?.points : timeframe === 'monthly' ? doc.monthly?.points : doc.stats?.points) ?? 0,
         wins: (timeframe === 'daily' ? doc.daily?.wins : timeframe === 'monthly' ? doc.monthly?.wins : doc.stats?.wins) ?? 0,
         losses: (timeframe === 'daily' ? doc.daily?.losses : timeframe === 'monthly' ? doc.monthly?.losses : doc.stats?.losses) ?? 0,

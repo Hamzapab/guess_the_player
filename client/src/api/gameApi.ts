@@ -22,9 +22,12 @@ export const createGame = async (language: 'en' | 'fr' | 'ar', token: string | n
 };
 
 
-export const roomExists = async (roomCode: string): Promise<string> => {
+export const roomExists = async (roomCode: string, token?: string | null): Promise<string> => {
   try {
-    const res = await fetch(`${BACKEND_API}/api/games/${roomCode}` , {method : "POST"});
+    const res = await fetch(`${BACKEND_API}/api/games/${roomCode}`, {
+      method: "POST",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
 
     if (res.status === 404) {
       return "not found";           // room doesn't exist
