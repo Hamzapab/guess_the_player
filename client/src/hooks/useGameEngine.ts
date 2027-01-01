@@ -108,7 +108,8 @@ export const useGameEngine = () => {
 
     // 6. The Grand Finale! Someone won or ran out of lives.
     socket.on('game_over', (data) => {
-      // console.log('[useGameEngine] game_over received:', data);
+      // Quitter already navigated home: don't resurrect the finished room.
+      if (!window.location.pathname.startsWith('/game/')) return;
       stopCountdown();
       setRoomState({
         status: 'finished',

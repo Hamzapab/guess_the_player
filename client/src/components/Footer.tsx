@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { HelpCircle, AlertTriangle } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
+import { ReportButton } from './ReportButton';
 import { useTranslation } from 'react-i18next';
 
 const XIcon = () => (
@@ -32,10 +33,7 @@ export const Footer = () => {
               <HelpCircle size={16} aria-hidden="true" />
               <span>{t("footer.howToPlay")}</span>
             </Link>
-            <button type="button" className="flex items-center gap-1.5 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded">
-              <AlertTriangle size={16} aria-hidden="true" />
-              <span>{t("footer.reportBug")}</span>
-            </button>
+            <ReportButton />
             <div className="h-4 w-px bg-slate-700 hidden sm:block" aria-hidden="true"></div>
             <a
               href="https://x.com/hamza_webdev"

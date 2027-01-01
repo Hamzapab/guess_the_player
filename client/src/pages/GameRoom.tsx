@@ -95,7 +95,7 @@ export const GameRoom: React.FC = () => {
   // quit handling
   const handleConfirmQuit = () => {
     quitGame();
-    navigate("/")
+    navigate('/', { replace: true });
   };
 
   if (roomStatus === 'checking') return <p>{t("game.checkingRoom")}</p>;

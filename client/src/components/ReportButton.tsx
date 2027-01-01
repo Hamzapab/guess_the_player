@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Bug, X } from 'lucide-react';
+import { AlertTriangle, X } from 'lucide-react';
 import { useCurrentUser, useApiToken } from '../hooks/useCurrentUser';
 
 const BACKEND_API = import.meta.env.VITE_BACKEND_API;
@@ -58,12 +58,10 @@ export const ReportButton = () => {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={t('report.button')}
-        title={t('report.button')}
-        className="fixed bottom-4 end-4 z-40 flex items-center gap-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-semibold px-3 py-2 shadow-lg backdrop-blur transition-colors"
+        className="flex items-center gap-1.5 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
       >
-        <Bug size={15} aria-hidden="true" />
-        <span className="hidden sm:inline">{t('report.button')}</span>
+        <AlertTriangle size={16} aria-hidden="true" />
+        <span>{t('footer.reportBug')}</span>
       </button>
 
       {open && (
