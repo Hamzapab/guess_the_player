@@ -24,6 +24,9 @@ router.post('/guest', async (req, res) => {
     await User.create({
       clerkId: guestId,
       username,
+      // Unique placeholder: the users collection has a unique index on email,
+      // and multiple guests with email=null would collide (E11000).
+      email: `${guestId}@guest.pitchguessfc.com`,
       imageUrl,
       stats: { wins: 0, losses: 0, totalGames: 0 },
     });
