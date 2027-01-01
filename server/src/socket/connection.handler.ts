@@ -1,6 +1,7 @@
 import { Server, Socket } from 'socket.io';
 import { randomUUID } from 'crypto';
 import Game from '../models/Game.js';
+import { removeFromQueue } from '../helper/matchMaking.js';
 
 export const registerConnectionHandlers = (
   io: Server,
@@ -16,8 +17,19 @@ export const registerConnectionHandlers = (
     // console.log(`User ${user?.userId} disconnected`);
     const roomId = socket.data.roomId;
 
-    //  user disconnect  -> remove it from queue
-    matchmakingQueue = matchmakingQueue.filter(p => p.userId !== user?.userId);
+    //  user disconnect  -> remove it from queue (in place!)
+    removeFromQueue(matchmakingQueue, user?.userId);
+
+    // Remove user from active tracking (must run even when not in a room)
+    if (currentUserId) {
+      const currentSessions = activeUsers.get(currentUserId) || 0;
+      if (currentSessions <= 1) {
+        activeUsers.delete(currentUserId);
+      } else {
+        activeUsers.set(currentUserId, currentSessions - 1);
+      }
+      io.emit('online_count_update', { count: activeUsers.size });
+    }
 
     if (!roomId) return; // User wasn't in a room
 
@@ -39,7 +51,7 @@ export const registerConnectionHandlers = (
         // Returns an array of socket objects
         const connectedSockets = await io.in(roomId).fetchSockets();
 
-        const isUserBack = connectedSockets.some(s => (s as any).user?.userId === user?.userId);
+        const isUserBack = connectedSockets.some(s => (s as any).data?.user?.userId === user?.userId);
 
         if (!isUserBack) {
           // console.log(`User ${user?.userId} failed to reconnect. Forfeiting game.`);
@@ -80,19 +92,6 @@ export const registerConnectionHandlers = (
         console.error('Error handling disconnect timeout:', error);
       }
     }, 30000); // 30 seconds
-
-    // Remove user from active tracking safely
-    if (currentUserId) {
-      const currentSessions = activeUsers.get(currentUserId) || 0;
-      if (currentSessions <= 1) {
-        activeUsers.delete(currentUserId); // Last tab closed
-      } else {
-        activeUsers.set(currentUserId, currentSessions - 1); // Just closed one of multiple tabs
-      }
-      
-      // Broadcast the updated count
-      io.emit('online_count_update', { count: activeUsers.size });
-    }
 
     // Clear timing
     clearRoomTimer(roomId);
