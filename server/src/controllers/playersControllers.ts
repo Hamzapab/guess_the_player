@@ -90,7 +90,14 @@ export const searchPlayers = async (req: Request, res: Response): Promise<void> 
     const requested = parseInt(String(req.query.limit), 10);
     const limit = Math.min(Math.max(Number.isNaN(requested) ? DEFAULT_LIMIT : requested, 1), MAX_LIMIT);
 
-    const players = await Player.find({ searchName: { $regex: '^' + escapeRegex(q) } })
+    // Match the start of ANY name part, not only the first name:
+    // "basto" finds Alessandro Bastoni, "aless" finds him too.
+    // Multi-word queries must match each word at a word start.
+    const tokens = q.split(/[\s-]+/).filter(Boolean);
+    const wordPrefix = tokens.map((token) => ({
+      searchName: { $regex: '(^|[\\s-])' + escapeRegex(token) },
+    }));
+    const players = await Player.find(wordPrefix.length > 1 ? { $and: wordPrefix } : wordPrefix[0])
       .sort({ searchName: 1 }) 
       .limit(limit)
       .select('_id name club')
