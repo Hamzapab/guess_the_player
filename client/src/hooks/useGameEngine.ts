@@ -1,3 +1,4 @@
+import { trackEvent } from '../utils/analytics';
 import { useEffect, useRef } from 'react';
 import { useSocketStore } from '../store/socketStore';
 import { useGameStore } from '../store/useGameStore';
@@ -110,6 +111,7 @@ export const useGameEngine = () => {
     socket.on('game_over', (data) => {
       // Quitter already navigated home: don't resurrect the finished room.
       if (!window.location.pathname.startsWith('/game/')) return;
+      trackEvent('game_finished', { reason: data.reason || 'guess' });
       stopCountdown();
       setRoomState({
         status: 'finished',

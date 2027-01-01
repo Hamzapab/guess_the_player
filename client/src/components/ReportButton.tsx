@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, X } from 'lucide-react';
 import { useCurrentUser, useApiToken } from '../hooks/useCurrentUser';
+import { trackEvent } from '../utils/analytics';
 
 const BACKEND_API = import.meta.env.VITE_BACKEND_API;
 
@@ -45,6 +46,7 @@ export const ReportButton = () => {
         }),
       });
       if (!res.ok) throw new Error('failed');
+      trackEvent('report_sent', { category });
       setState('sent');
       setMessage('');
       setTimeout(() => { setOpen(false); setState('idle'); }, 1800);

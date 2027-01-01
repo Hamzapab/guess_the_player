@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { trackEvent } from '../utils/analytics';
 
 export interface GuestProfile {
   id: string;
@@ -43,6 +44,7 @@ export const useGuestStore = create<GuestState>((set) => ({
       imageUrl: data.imageUrl,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(guest));
+    trackEvent('guest_play');
     set({ guest });
     return guest;
   },
