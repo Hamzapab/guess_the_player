@@ -10,14 +10,27 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 5000;
 
-app.use(cors());
-app.use(express.json());
+const allowedOrigins = [
+  'https://pitchguessfc.com',
+  'https://www.pitchguessfc.com',
+  ...(process.env.CORS_ORIGINS?.split(',').map((o) => o.trim()) || []),
+];
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)
+      || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+}));
+app.use(express.json({ limit: '100kb' }));
 
 import authRoutes from './routes/auth.js';
 import gameRoutes from './routes/games.js';
 import leaderboardRoutes from './routes/leaderboardRoutes.js';
 import playerRoutes from './routes/players.js';
-import testToken from './routes/testToken.js';
 import webhookRoot from './routes/clerkWebhook.js'
 import voiceRoutes from './routes/voice.js'
 import reportRoutes from './routes/reports.js'
@@ -40,7 +53,6 @@ app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/players', playerRoutes);
 app.use('/api/voice', voiceRoutes);
 app.use('/api/reports', reportRoutes);
-app.use('/getToken', testToken);
 app.use('/', webhookRoot);
 
 connectDB();

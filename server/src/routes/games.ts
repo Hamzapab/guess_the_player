@@ -7,6 +7,6 @@ const router = express.Router();
 
 // Apply auth middleware to all game routes
 router.post('/create', authMwr, createGame);
-router.post('/:code', roomExist);
+router.post('/:code', authMwr, roomExist);
 
 export default router;

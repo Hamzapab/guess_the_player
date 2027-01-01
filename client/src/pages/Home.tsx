@@ -73,7 +73,7 @@ const Home = () => {
     if (!code) return;
 
     try{
-      const roomFound = await roomExists(code)
+      const roomFound = await roomExists(code, await getToken())
       // console.log(roomFound)
 
        if(roomFound === "Finished"){

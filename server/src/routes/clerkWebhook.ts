@@ -30,7 +30,8 @@ router.post(
             email: clerkUser.email_addresses[0]?.email_address,
             username:
               clerkUser.username ||
-              clerkUser.first_name ||
+              [clerkUser.first_name, clerkUser.last_name].filter(Boolean).join(' ') ||
+              clerkUser.email_addresses[0]?.email_address?.split('@')[0] ||
               "user",
             imageUrl: clerkUser.image_url,
             stats: {},
@@ -50,7 +51,8 @@ router.post(
             email: clerkUser.email_addresses[0]?.email_address,
             username:
               clerkUser.username ||
-              clerkUser.first_name ||
+              [clerkUser.first_name, clerkUser.last_name].filter(Boolean).join(' ') ||
+              clerkUser.email_addresses[0]?.email_address?.split('@')[0] ||
               "user",
             imageUrl: clerkUser.image_url,
           }
