@@ -68,6 +68,7 @@ export const useGameEngine = () => {
         isOpponentDisconnected: false,
         lives: data.lives,
         players: data.players,
+        ...(Array.isArray(data.history) ? { history: data.history } : {}),
       });
       // console.log('[useGameEngine] game_start_signal -> setRoomState called with players:', data.players);
 

@@ -49,25 +49,36 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ myTargetCard }) => {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="w-full max-w-sm flex justify-between items-center gap-3 rounded-xl bg-gradient-to-r from-[#3a1620] via-[#241119] to-[#120a10] border border-white/10 px-3 py-2.5 text-left active:scale-[0.98] transition-transform"
+        aria-label={`${t("ui.yourPlayerCard")}: ${myTargetCard.name}, ${myTargetCard.club}, ${myTargetCard.nationality}`}
+        className="w-full flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#3a1620] via-[#241119] to-[#120a10] border border-white/10 px-2.5 py-2 text-left active:scale-[0.98] transition-transform"
       >
-        <div className="flex flex-row items-center gap-1.5">
-          <div className="shrink-0 w-9 h-9 rounded-full overflow-hidden bg-white/5 flex items-center justify-center">
-            {myTargetCard.imageUrl ? (
-              <img
-                src={myTargetCard.imageUrl}
-                alt=""
-                className="w-full h-full object-cover object-top"
-              />
-            ) : (
-              <User className="w-5 h-5 text-white/30" strokeWidth={1.5} />
-            )}
-          </div>
-          <span className="text-white font-semibold text-sm truncate">
-            {myTargetCard.name}
-          </span>
+        <div className="shrink-0 w-10 h-10 rounded-full overflow-hidden bg-white/5 ring-1 ring-white/15 flex items-center justify-center">
+          {myTargetCard.imageUrl ? (
+            <img
+              src={myTargetCard.imageUrl}
+              alt=""
+              width={40}
+              height={40}
+              className="w-full h-full object-cover object-top"
+            />
+          ) : (
+            <User className="w-5 h-5 text-white/30" strokeWidth={1.5} />
+          )}
         </div>
-        <div className="text-white">{t("ui.yourPlayerCard")}</div>
+        <div className="flex-1 min-w-0 leading-tight">
+          <p className="text-white font-semibold text-[13px] truncate">
+            {myTargetCard.name}
+          </p>
+          <p className="flex items-center gap-1 text-[11px] text-white/60 truncate mt-0.5">
+            <Shield className="w-3 h-3 shrink-0" aria-hidden="true" />
+            <span className="truncate">{myTargetCard.club}</span>
+            <span aria-hidden="true" className="text-white/30">·</span>
+            <span className="truncate">{myTargetCard.nationality}</span>
+          </p>
+        </div>
+        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-emerald-300/90 bg-emerald-400/10 border border-emerald-400/20 rounded-full px-2 py-1">
+          {t("ui.yourPlayerCard")}
+        </span>
       </button>
 
       {/* Overlay */}

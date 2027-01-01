@@ -91,17 +91,12 @@ export const registerRoomHandlers = (
         scheduleRoomWaitTimeout(roomId, io);
         await game.save();
         // console.log('[roomHandlers] game saved after first player join');
-      } else if (game.players.length === 2) {
-        // console.log('[roomHandlers] players.length === 2 -> starting game setup');
-
-        // Opponent joined in time — cancel the pending deletion.
+      } else if (game.players.length === 2 && game.status !== 'active') {
+        // First time both players are present: deal cards and start.
+        // A refresh / app-switch reconnect rejoins an ACTIVE game and must
+        // restore the same cards and turn, never re-deal.
         clearRoomWaitTimer(roomId);
-
-        // Change Game Status
         game.status = "active"
-        // console.log('[roomHandlers] game.status set to active');
-
-        // Start timing
         startTurnTimer(roomId);
 
         // Fetch Players from DB.
@@ -164,6 +159,7 @@ export const registerRoomHandlers = (
           status: game.status,
           lives: Object.fromEntries(game.remainingGuesses),
           players: Object.fromEntries(game.playersInfo),
+          history: game.history,
         };
         // console.log('[roomHandlers] emitting game_start_signal with payload:', payload);
         // console.log('[roomHandlers] game_start_signal -> players field:', payload.players);
