@@ -3,24 +3,74 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/images/logo.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Guess The Player — Test Your Football IQ</title>
-    <meta name="description" content="Guess the football player from clues, streaks and stats. Play daily challenges, climb the leaderboard and test your football IQ for free." />
+    <meta name="description" content="Play Guess The Player free online: a 1v1 football guessing game. Ask yes/no questions by text or voice, guess your opponent's secret player first, and climb the leaderboard. No download, play as guest." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#020617" />
     <link rel="canonical" href="https://pitchguessfc.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Guess The Player — Test Your Football IQ" />
-    <meta property="og:description" content="Guess the football player from clues, streaks and stats. Play daily challenges and climb the leaderboard." />
+    <meta property="og:description" content="1v1 football guessing game: ask yes/no questions by text or voice, guess the secret player first. Free, no download, play as guest." />
     <meta property="og:url" content="https://pitchguessfc.com/" />
-    <meta property="og:image" content="https://pitchguessfc.com/images/hero-1280.webp" />
+    <meta property="og:image" content="https://pitchguessfc.com/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="PitchGuess FC" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" as="image" type="image/webp" href="/images/hero-1280.webp"
       imagesrcset="/images/hero-768.webp 768w, /images/hero-1280.webp 1280w"
       imagesizes="100vw" fetchpriority="high" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "PitchGuess FC",
+          "alternateName": "Guess The Player",
+          "url": "https://pitchguessfc.com/",
+          "inLanguage": ["en", "fr", "ar"]
+        },
+        {
+          "@type": "VideoGame",
+          "name": "Guess The Player",
+          "url": "https://pitchguessfc.com/",
+          "description": "Free online 1v1 football guessing game. Each player gets a secret footballer; take turns asking yes/no questions by text or voice note and be first to guess your opponent's player.",
+          "genre": ["Sports", "Quiz", "Multiplayer"],
+          "gamePlatform": "Web browser",
+          "playMode": "MultiPlayer",
+          "numberOfPlayers": { "@type": "QuantitativeValue", "value": 2 },
+          "inLanguage": ["en", "fr", "ar"],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "author": { "@type": "Person", "name": "Hamza Bouzeboudja" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is Guess The Player?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Guess The Player (PitchGuess FC) is a free online 1v1 football guessing game. Each player is secretly assigned a footballer, and you take turns asking yes/no questions to deduce your opponent's player before they guess yours." } },
+            { "@type": "Question", "name": "Is Guess The Player free to play?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is completely free, runs in the browser with no download, and you can play instantly as a guest without creating an account." } },
+            { "@type": "Question", "name": "Can I ask questions with my voice?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Questions can be sent as text or as voice notes, so you can play in English, French or Arabic." } },
+            { "@type": "Question", "name": "How do I play with a friend?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Create a room and share the room code with your friend, or use Quick Match to be paired with another online player automatically." } }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Guess The Player — free online football guessing game</h1>
+      <p>PitchGuess FC is a 1v1 football quiz game you play in your browser. Each player gets a secret footballer; ask yes/no questions by text or voice, in English, French or Arabic, and guess your opponent's player first. Free to play, no download, guest mode available.</p>
+      <p><a href="https://pitchguessfc.com/how-to-play">How to play</a> · <a href="https://pitchguessfc.com/leaderboard">Leaderboard</a></p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

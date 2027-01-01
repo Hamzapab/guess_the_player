@@ -5,6 +5,7 @@ import { PodiumCard, Avatar } from "../components/leaderboard_components/PodiumC
 import type {  RankedPlayer } from "../components/leaderboard_components/PodiumCard";
 import { Footer } from "../components/Footer";
 import { useTranslation } from "react-i18next";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 type PeriodId = "daily" | "monthly" | "all";
 type Podium = [RankedPlayer, RankedPlayer, RankedPlayer];
@@ -41,6 +42,11 @@ const toPodium = (players: RankedPlayer[]): Podium | null => {
 /* ---------- Page ---------- */
 const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
   const { t } = useTranslation();
+  usePageMeta(
+    'Leaderboard — Guess The Player | PitchGuess FC',
+    'Top Guess The Player players by points: daily, monthly and all-time football guessing rankings.',
+    '/leaderboard'
+  );
   const [period, setPeriod] = useState<PeriodId>("all");
   const [seasonId, setSeasonId] = useState<string>("Season_1");
   const [query, setQuery] = useState<string>("");
