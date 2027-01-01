@@ -11,13 +11,34 @@ const generateRoomId = (): string => {
   return result;
 };
 
-export const attemptMatchmaking = async (matchmakingQueue: { socket: Socket; userId: string }[]) => {
-  // 2 players! -> pair
-  if (matchmakingQueue.length >= 2) {
+export type QueueEntry = { socket: Socket; userId: string };
+
+// Remove in place. `queue = queue.filter(...)` only rebinds the local
+// parameter and leaves the shared queue untouched — that was the ghost bug.
+export const removeFromQueue = (queue: QueueEntry[], userId?: string) => {
+  for (let i = queue.length - 1; i >= 0; i--) {
+    if (queue[i].userId === userId) queue.splice(i, 1);
+  }
+};
+
+export const attemptMatchmaking = async (matchmakingQueue: QueueEntry[]) => {
+  // Prune ghosts: disconnected sockets and duplicate users can never match.
+  const seen = new Set<string>();
+  for (let i = matchmakingQueue.length - 1; i >= 0; i--) {
+    const entry = matchmakingQueue[i];
+    if (!entry.socket.connected || seen.has(entry.userId)) {
+      matchmakingQueue.splice(i, 1);
+    } else {
+      seen.add(entry.userId);
+    }
+  }
+
+  // 2 distinct, connected players -> pair. One player alone waits.
+  while (matchmakingQueue.length >= 2) {
     const player1 = matchmakingQueue.shift(); 
     const player2 = matchmakingQueue.shift(); 
     
-    if (player1 && player2) {
+    if (player1 && player2 && player1.userId !== player2.userId) {
       try {
     
         let roomId = generateRoomId();

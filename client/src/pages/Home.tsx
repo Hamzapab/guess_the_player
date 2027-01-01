@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useUser, useAuth } from "@clerk/react";
+import { useCurrentUser, useApiToken } from '../hooks/useCurrentUser';
 import {toast , Toaster} from 'react-hot-toast'; 
 import { createGame , roomExists } from '../api/gameApi';
 import { Header } from "../components/Header";
@@ -19,13 +19,13 @@ const Home = () => {
 
   const { t } = useTranslation();
 
-  const { user } = useUser();
+  const currentUser = useCurrentUser();
 
   const [language, setLanguage] = useState<'en' | 'fr' | 'ar'>('en');
   const [roomCode, setRoomCode] = useState('');
   const [isCreating, setIsCreating] = useState(false);
   const [error, setError] = useState('');
-  const { getToken } = useAuth();
+  const getToken = useApiToken();
   const setRoomState = useGameStore((state) => state.setRoomState);
   const [isSearching, setIsSearching] = useState(false);
   const socket = useSocketStore((state) => state.socket);
@@ -95,7 +95,7 @@ const Home = () => {
   };
 
 
-  const username = user?.username || t("ui.guest");
+  const username = currentUser.username || t("ui.guest");
 
   return (
     <div id='home' className='min-h-screen  flex-col'>

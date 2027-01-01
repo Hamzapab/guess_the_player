@@ -4,9 +4,9 @@ import { LeaderboardStats } from '../models/LeaderboardStats.js';
 
 export const getLeaderboard = async (req: Request, res: Response): Promise<void> => {
   try {
-    const seasonId = (req.query.seasonId as string) || 'season_4';
+    const seasonId = (req.query.seasonId as string) || 'Season_1';
     const timeframe = (req.query.timeframe as string) || 'all';   // "daily", "monthly", "all"
-    const limit = parseInt(req.query.limit as string) || 20;       // Top N players
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit as string) || 20));       // Top N players
     const currentUserId = req.query.userId as string;              // User Rank
 
     const now = new Date();
@@ -24,7 +24,12 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
 
     }
     // Fetch top user 
-    const redisResult = await redis.zrevrange(redisKey, 0, limit - 1, 'WITHSCORES');
+    let redisResult: string[] = [];
+    try {
+      redisResult = await redis.zrevrange(redisKey, 0, limit - 1, 'WITHSCORES');
+    } catch (err) {
+      console.warn('Redis unavailable for leaderboard, falling back to Mongo', err);
+    }
 
     let leaderboardData = [];
 
@@ -60,8 +65,16 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
           username: userDoc?.username || 'Unknown Player',
           avatar: userDoc?.avatar || '',
           points: scoreMap[uId] || 0,
-          wins: timeframe === 'daily' ? userDoc?.daily?.wins : timeframe === 'monthly' ? userDoc?.monthly?.wins : userDoc?.stats?.wins,
-          losses: timeframe === 'daily' ? userDoc?.daily?.losses : timeframe === 'monthly' ? userDoc?.monthly?.losses : userDoc?.stats?.losses,
+          wins: (timeframe === 'daily'
+            ? (userDoc?.daily?.currentDate === currentDate ? userDoc?.daily?.wins : 0)
+            : timeframe === 'monthly'
+              ? (userDoc?.monthly?.currentMonth === currentMonth ? userDoc?.monthly?.wins : 0)
+              : userDoc?.stats?.wins) ?? 0,
+          losses: (timeframe === 'daily'
+            ? (userDoc?.daily?.currentDate === currentDate ? userDoc?.daily?.losses : 0)
+            : timeframe === 'monthly'
+              ? (userDoc?.monthly?.currentMonth === currentMonth ? userDoc?.monthly?.losses : 0)
+              : userDoc?.stats?.losses) ?? 0,
         };
       });
     } else {
@@ -90,9 +103,9 @@ export const getLeaderboard = async (req: Request, res: Response): Promise<void>
         userId: doc.userId,
         username: doc.username,
         avatar: doc.avatar,
-        points: timeframe === 'daily' ? doc.daily?.points : timeframe === 'monthly' ? doc.monthly?.points : doc.stats?.points,
-        wins: timeframe === 'daily' ? doc.daily?.wins : timeframe === 'monthly' ? doc.monthly?.wins : doc.stats?.wins,
-        losses: timeframe === 'daily' ? doc.daily?.losses : timeframe === 'monthly' ? doc.monthly?.losses : doc.stats?.losses,
+        points: (timeframe === 'daily' ? doc.daily?.points : timeframe === 'monthly' ? doc.monthly?.points : doc.stats?.points) ?? 0,
+        wins: (timeframe === 'daily' ? doc.daily?.wins : timeframe === 'monthly' ? doc.monthly?.wins : doc.stats?.wins) ?? 0,
+        losses: (timeframe === 'daily' ? doc.daily?.losses : timeframe === 'monthly' ? doc.monthly?.losses : doc.stats?.losses) ?? 0,
       }));
     }
 

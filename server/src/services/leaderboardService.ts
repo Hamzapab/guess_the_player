@@ -34,7 +34,12 @@ export const updateUserStats = async ({
   pipeline.zincrby(`lb:${seasonId}:daily:${currentDate}`, pointsEarned, userId);
   pipeline.zincrby(`lb:global:all`, pointsEarned, userId);
 
-  await pipeline.exec();
+  try {
+    await pipeline.exec();
+  } catch (err) {
+    // Redis is a cache; Mongo below is the source of truth.
+    console.warn('Redis leaderboard update failed, continuing with Mongo', err);
+  }
 
   // Update the DB
 

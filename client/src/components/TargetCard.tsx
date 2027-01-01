@@ -1,6 +1,6 @@
 import { useGameStore } from '../store/useGameStore';
 import { useSocketStore } from '../store/socketStore';
-import { useUser } from "@clerk/react";
+import { useCurrentUser } from '../hooks/useCurrentUser';
 import { User, Shield, Trophy, Clock } from "lucide-react";
 import { capitalizeName } from '../utils/capitalizeName';
 import { useTranslation } from 'react-i18next';
@@ -13,8 +13,8 @@ export const TargetCard = () => {
 
 
   // Grab the local user's ID to check if it's their turn
-  const { user } = useUser();
-  const localUserId = user?.id;
+  const currentUser = useCurrentUser();
+  const localUserId = currentUser.id;
 
   const currentTurn = useGameStore((state) => state.currentTurn);
 
@@ -40,7 +40,7 @@ export const TargetCard = () => {
           <div className="w-9 h-9  relative rounded-full flex items-center justify-center text-sm font-semibold text-white ">
             <div className='w-9 h-9 overflow-hidden rounded-full'>
               <img
-                src={user?.imageUrl}
+                src={currentUser.imageUrl}
                 alt={t("ui.profileImage")}
               />
             </div>

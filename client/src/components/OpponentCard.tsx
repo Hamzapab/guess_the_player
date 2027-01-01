@@ -1,5 +1,5 @@
 import { useGameStore } from '../store/useGameStore';
-import { useUser } from "@clerk/react";
+import { useCurrentUser } from '../hooks/useCurrentUser';
 import { HelpCircle, Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,14 +13,15 @@ export const OpponentCard = () => {
   const currentTurn = useGameStore((state) => state.currentTurn);
 
   // Grab the local user's ID to check who OP
-  const { user } = useUser();
-  const localUserId = user?.id;
+  const currentUser = useCurrentUser();
+  const localUserId = currentUser.id;
 
   const isMyTurn = currentTurn === localUserId;
 
   const opponent = Object.entries(players).find(([id]) => id !== localUserId)?.[1];
-  const opponentImageUrl = opponent?.imageUrl;
-  const opponentName = opponent?.username;
+  const opponentImageUrl = opponent?.imageUrl
+    || 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg';
+  const opponentName = opponent?.username || t("ui.opponent");
 
   const isActive = !isOpponentOff;
 
@@ -33,6 +34,9 @@ export const OpponentCard = () => {
               <img
                 src={opponentImageUrl}
                 alt={t("ui.opponentProfile")}
+                width={36}
+                height={36}
+                className="w-full h-full object-cover"
               />
             </div>
             <span

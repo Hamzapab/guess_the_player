@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CheckCircle, XCircle, Mic, Send, ArrowUp, X, ThumbsUp , ThumbsDown , Target} from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
-import { useUser } from "@clerk/react";
+import { useCurrentUser } from '../hooks/useCurrentUser';
 import { submitQuestion, submitAnswer, submitVoiceQuestion } from '../store/gameActions';
 import { VoiceNotePlayer } from './VoiceNotePlayer';
 import { useTranslation } from 'react-i18next';
@@ -24,6 +24,7 @@ export const InterrogationChat: React.FC = () => {
   const [willCancel, setWillCancel] = useState(false);
   const [recordMode, setRecordMode] = useState<'hold' | 'toggle' | null>(null);
   const [voiceError, setVoiceError] = useState('');
+  const [showMicPopup, setShowMicPopup] = useState(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -34,6 +35,47 @@ export const InterrogationChat: React.FC = () => {
   const isVoiceSupported = typeof window !== 'undefined'
     && 'MediaRecorder' in window
     && !!navigator.mediaDevices?.getUserMedia;
+
+  // Ask for mic permission up front (mobile browsers block recording
+  // silently when permission was never granted from a clear tap).
+  useEffect(() => {
+    if (!isVoiceSupported) return;
+    let cancelled = false;
+    const check = async () => {
+      try {
+        const status = await navigator.permissions?.query({ name: 'microphone' as PermissionName });
+        if (!cancelled && status && status.state !== 'granted'
+          && !sessionStorage.getItem('mic-popup-dismissed')) {
+          setShowMicPopup(true);
+        }
+      } catch {
+        // Safari: permissions.query may not support 'microphone'.
+        if (!cancelled && !sessionStorage.getItem('mic-popup-dismissed')) {
+          setShowMicPopup(true);
+        }
+      }
+    };
+    void check();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleAllowMic = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((track) => track.stop());
+      setShowMicPopup(false);
+      setVoiceError('');
+    } catch {
+      setShowMicPopup(false);
+      setVoiceError(t('chat.micBlocked'));
+    }
+  };
+
+  const handleDismissMicPopup = () => {
+    sessionStorage.setItem('mic-popup-dismissed', '1');
+    setShowMicPopup(false);
+  };
 
   const cleanupRecording = () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -87,7 +129,7 @@ export const InterrogationChat: React.FC = () => {
     } catch (err) {
       console.error('Microphone error:', err);
       cleanupRecording();
-      setVoiceError(t('chat.micDenied'));
+      setVoiceError(t('chat.micBlocked'));
     }
   };
 
@@ -123,8 +165,8 @@ export const InterrogationChat: React.FC = () => {
 
   const history = useGameStore((state) => state.history);
   const currentTurn = useGameStore((state) => state.currentTurn);
-  const { user } = useUser();
-  const localUserId = user?.id;
+  const currentUser = useCurrentUser();
+  const localUserId = currentUser.id;
 
 
   const isMyTurn = currentTurn === localUserId;
@@ -153,7 +195,37 @@ export const InterrogationChat: React.FC = () => {
 
 
   return (
-    <div className="bg-gray-900 border border-gray-700 rounded-xl flex flex-col h-125 overflow-hidden">
+    <div className="bg-gray-900 border border-gray-700 rounded-xl flex flex-col h-125 overflow-hidden relative">
+      {showMicPopup && (
+        <div className="absolute inset-0 z-20 bg-black/70 flex items-center justify-center p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('chat.micPopupTitle')}
+            className="w-full max-w-xs bg-[#192233] border border-white/10 rounded-2xl p-5 text-white text-center shadow-2xl"
+          >
+            <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-emerald-600/20 flex items-center justify-center">
+              <Mic size={22} className="text-emerald-400" />
+            </div>
+            <h3 className="font-bold mb-1">{t('chat.micPopupTitle')}</h3>
+            <p className="text-sm text-slate-300 mb-4">{t('chat.micPopupBody')}</p>
+            <button
+              type="button"
+              onClick={handleAllowMic}
+              className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-lg transition-colors mb-2"
+            >
+              {t('chat.micAllow')}
+            </button>
+            <button
+              type="button"
+              onClick={handleDismissMicPopup}
+              className="w-full text-slate-300 hover:text-white py-1.5 text-sm"
+            >
+              {t('chat.micLater')}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* HISTORY FEED */}
       <div className="flex-1 p-4 overflow-y-auto flex flex-col gap-3 scroll-y">
@@ -165,7 +237,7 @@ export const InterrogationChat: React.FC = () => {
           history.map((item) => {
             const isMe = item.playerId === localUserId;
             const playerInfo = isMe
-              ? { imageUrl: user?.imageUrl, name: user?.username ?? t("ui.you") }
+              ? { imageUrl: currentUser.imageUrl, name: currentUser.username ?? t("ui.you") }
               : players[item.playerId];
 
             return (

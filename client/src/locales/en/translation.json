@@ -1,4 +1,19 @@
 {
+  "report": {
+    "button": "Report",
+    "title": "Report a problem",
+    "close": "Close",
+    "category": "Category",
+    "bug": "Bug",
+    "suggestion": "Suggestion",
+    "other": "Other",
+    "message": "Your message",
+    "placeholder": "What happened? What did you expect?",
+    "send": "Send report",
+    "sending": "Sending...",
+    "sent": "Thanks! Your report was sent.",
+    "failed": "Could not send. Try again."
+  },
   "header": {
     "title": "Guess The Player",
     "leaderboard": "Leaderboard",
@@ -17,7 +32,13 @@
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
     "profile": "Profile",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+     "guestName": "Your guest name",
+     "guestNamePlaceholder": "e.g. Karim",
+     "guestStart": "Start playing",
+     "guestNote": "No account needed. Your guest profile stays on this device.",
+     "guestExit": "Exit guest mode",
+     "guestFailed": "Guest sign-in failed. Try again."
   },
   "home": {
     "challenge": "Test your football knowledge against friends.",
@@ -90,6 +111,7 @@
      "profileImage": "Profile",
      "opponentProfile": "Opponent profile",
      "online": "Online",
+     "opponent": "Opponent",
      "offline": "Offline",
      "yourTurn": "Your turn",
      "opponentsTurn": "Opponent's turn",
@@ -146,6 +168,12 @@
      "voiceExpired": "Voice note expired",
      "micDenied": "Microphone access denied. Allow it in your browser settings.",
      "voiceTooShort": "Too short — hold the mic and speak.",
+     "micPopupTitle": "Allow microphone",
+     "micPopupBody": "Voice questions need microphone access. Tap allow, then hold the mic to talk.",
+     "micAllow": "Allow microphone",
+     "micLater": "Not now",
+     "micReady": "Microphone ready — hold the mic to talk.",
+     "micBlocked": "Microphone is blocked. Allow it in your browser site settings, then reload.",
      "clickToSend": "Click the arrow to send",
      "sendVoice": "Send voice question",
      "cancelRecording": "Cancel recording",

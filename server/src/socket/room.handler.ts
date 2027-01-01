@@ -139,8 +139,15 @@ export const registerRoomHandlers = (
         // console.log('[roomHandlers] users fetched from DB count:', users.length);
         // console.log('[roomHandlers] users raw:', users.map(u => ({ clerkId: u.clerkId, username: u.username, hasImage: !!u.imageUrl })));
 
+        const defaultAvatar = 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg';
         game.playersInfo = new Map(
-          users.map(u => [u.clerkId, { username: u.username, imageUrl: u.imageUrl || 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' }])
+          [player1Id, player2Id].map((id) => {
+            const found = users.find((u) => u.clerkId === id);
+            return [id, {
+              username: found?.username || (id.startsWith('guest_') ? 'Guest' : 'Player'),
+              imageUrl: found?.imageUrl || defaultAvatar,
+            }];
+          })
         );
         // console.log('[roomHandlers] playersInfo map built. size:', game.playersInfo.size);
         await game.save();

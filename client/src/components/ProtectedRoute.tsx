@@ -1,8 +1,10 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from "@clerk/react";
+import { useGuestStore } from "../store/guestStore";
 
 const ProtectedRoute = () => {
   const { isSignedIn, isLoaded } = useAuth();
+  const guest = useGuestStore((state) => state.guest);
 
   if (!isLoaded) {
     return (
@@ -78,7 +80,7 @@ const ProtectedRoute = () => {
     );
   }
 
-  return isSignedIn ? <Outlet /> : <Navigate to="/auth" replace />;
+  return isSignedIn || guest ? <Outlet /> : <Navigate to="/auth" replace />;
 };
 
 export default ProtectedRoute;

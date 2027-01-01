@@ -136,43 +136,16 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
 
   // Podium shows only when not searching and at least 3 top players exist
   const podium = isSearching ? null : toPodium(players);
-  const tablePlayers = isSearching ? visiblePlayers : players.slice(3);
+  const tablePlayers = isSearching ? visiblePlayers : players.slice(podium ? 3 : 0);
 
   
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setQuery(e.target.value);
-
-  const SHOWN_DASHBOARD = false;
 
   return (
     <div>
       <Header />
       <div className="min-h-screen bg-[#0b1220] px-4 py-10 text-slate-200">
         <div className="mx-auto max-w-3xl">
-  <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-indigo-600/20 via-purple-600/10 to-transparent p-6 sm:p-8 text-center">
-    {/* Badge */}
-    <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-200">
-      <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-      {t("leaderboard.seasonStartingSoon")}
-    </div>
-
-    {/* Headline */}
-    <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-      {t("leaderboard.warmingUp")}
-    </h2>
-
-    {/* Placeholder body */}
-    <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
-      {t("leaderboard.noRankedPlayers")}
-    </p>
-
-    {/* Hook line */}
-    <p className="mt-4 text-base font-semibold text-white sm:text-lg">
-      {t("leaderboard.winToTop")}
-    </p>
-
-  </div>
-</div>
-        {SHOWN_DASHBOARD && <div className="mx-auto max-w-3xl">
 
           {/* Header */}
           <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -394,7 +367,7 @@ const Leaderboard = ({ currentUserId }: { currentUserId?: string | null }) => {
               </section>
             </>
           )}
-        </div>}
+        </div>
       </div>
       <Footer />
     </div>

@@ -1,4 +1,5 @@
 import { Server, Socket } from 'socket.io';
+import { removeFromQueue } from '../helper/matchMaking.js';
 
 
 export const matchMakingHandler = (
@@ -28,7 +29,7 @@ export const matchMakingHandler = (
   socket.on('leave_matchmaking', () => {
      const user = socket.data.user;
     const userId = user?.userId;
-    matchmakingQueue = matchmakingQueue.filter(p => p.userId !== userId);
+    removeFromQueue(matchmakingQueue, userId);
     // console.log(`User ${userId} left matchmaking. Queue size: ${matchmakingQueue.length}`);
   });
   

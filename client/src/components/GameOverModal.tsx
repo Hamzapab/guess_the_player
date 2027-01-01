@@ -1,6 +1,6 @@
 import { Trophy, Frown, Home, Sparkles, TrendingDown, TrendingUp } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
-import { useAuth } from "@clerk/react";
+import { useCurrentUser } from '../hooks/useCurrentUser';
 import { useTranslation } from 'react-i18next';
 import { calculatePointsEarned } from '../utils/calculeGamePoints';
 import { getMyStats } from "../api/gameApi";
@@ -14,7 +14,7 @@ type Stats = {
 
 export const GameOverModal = () => {
   const { t } = useTranslation();
-  const { userId } = useAuth();
+  const { id: userId } = useCurrentUser();
   const currentUserId = userId;
 
   const winnerId = useGameStore((state) => state.winnerId);

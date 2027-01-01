@@ -18,7 +18,7 @@ const UserSchema: Schema = new Schema({
   username: { type: String, required: true, unique: true },
   clerkId: { type: String, required: true, unique: true },
   imageUrl: { type: String, required: false, },
-  email: { type: String},
+  email: { type: String, unique: true, sparse: true },
   stats: {
     wins: { type: Number, default: 0 },
     losses: { type: Number, default: 0 },
