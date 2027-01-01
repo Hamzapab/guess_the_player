@@ -20,6 +20,7 @@ import playerRoutes from './routes/players.js';
 import testToken from './routes/testToken.js';
 import webhookRoot from './routes/clerkWebhook.js'
 import voiceRoutes from './routes/voice.js'
+import reportRoutes from './routes/reports.js'
 
 
 app.get('/', (req, res) => {
@@ -38,6 +39,7 @@ app.use('/api/games', gameRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/players', playerRoutes);
 app.use('/api/voice', voiceRoutes);
+app.use('/api/reports', reportRoutes);
 app.use('/getToken', testToken);
 app.use('/', webhookRoot);
 

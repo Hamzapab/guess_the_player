@@ -1,4 +1,19 @@
 {
+  "report": {
+    "button": "Signaler",
+    "title": "Signaler un problème",
+    "close": "Fermer",
+    "category": "Catégorie",
+    "bug": "Bug",
+    "suggestion": "Suggestion",
+    "other": "Autre",
+    "message": "Votre message",
+    "placeholder": "Que s'est-il passé ? Qu'attendiez-vous ?",
+    "send": "Envoyer",
+    "sending": "Envoi...",
+    "sent": "Merci ! Votre rapport a été envoyé.",
+    "failed": "Échec de l'envoi. Réessayez."
+  },
   "header": {
     "title": "Devine le Joueur",
     "leaderboard": "Classement",

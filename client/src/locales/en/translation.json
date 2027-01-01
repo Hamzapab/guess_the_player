@@ -1,4 +1,19 @@
 {
+  "report": {
+    "button": "Report",
+    "title": "Report a problem",
+    "close": "Close",
+    "category": "Category",
+    "bug": "Bug",
+    "suggestion": "Suggestion",
+    "other": "Other",
+    "message": "Your message",
+    "placeholder": "What happened? What did you expect?",
+    "send": "Send report",
+    "sending": "Sending...",
+    "sent": "Thanks! Your report was sent.",
+    "failed": "Could not send. Try again."
+  },
   "header": {
     "title": "Guess The Player",
     "leaderboard": "Leaderboard",

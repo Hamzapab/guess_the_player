@@ -5,6 +5,7 @@ import { useSocketStore } from './store/socketStore';
 import { useGuestStore } from './store/guestStore';
 
 import ProtectedRoute from './components/ProtectedRoute';
+import { ReportButton } from './components/ReportButton';
 import Auth from './pages/Auth';
 import './App.css';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +43,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-100 text-gray-900 relative">
       {/* Suspense wraps Routes because lazy pages load async */}
+      <ReportButton />
       <Suspense fallback={null}>
         <Routes>
           <Route path="/auth" element={<Auth />} />
