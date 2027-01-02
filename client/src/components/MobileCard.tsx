@@ -3,6 +3,7 @@ import { useCurrentUser } from '../hooks/useCurrentUser';
 import {  Clock } from "lucide-react";
 import PlayerCard from './mobilePlayer';
 import { useTranslation } from 'react-i18next';
+import { Avatar } from './Avatar';
 
 export const MobileCard = () => {
   const { t } = useTranslation();
@@ -63,20 +64,12 @@ export const MobileCard = () => {
         </div>
       </div>
       {/* Users */}
-      <div className='w-full container flex gap-4 justify-between bg-gray-900 px-4 py-3 mb-3'>
+      <div className='w-full container flex gap-2 justify-between bg-gray-900 px-3 py-3 mb-3 overflow-hidden'>
         {/* me */}
         <div className="flex flex-1 items-center justify-between gap-4 pe-2 border-r-2 border-blue-300">
           <div className="relative shrink-0 flex gap-4">
             <div className="w-9 h-9  relative rounded-full flex items-center justify-center text-sm font-semibold text-white ">
-              <div className='w-9 h-9 overflow-hidden rounded-full'>
-                <img
-                  src={currentUser.imageUrl || 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg'}
-                  alt={t("ui.profileImage")}
-                  width={36}
-                  height={36}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <Avatar src={currentUser.imageUrl} name={currentUser.username} size={36} alt={t("ui.profileImage")} />
               <span
                 className={`absolute -bottom-0.5 -right-0.5 z-10 w-3 h-3 rounded-full border-2 border-neutral-900 ${isActive ? "bg-emerald-400" : "bg-neutral-600"
                   }`}
@@ -103,12 +96,7 @@ export const MobileCard = () => {
         <div className="flex flex-1 items-center justify-between  pe-2">
           <div className="relative shrink-0 flex gap-4">
             <div className="w-9 h-9  relative rounded-full flex items-center justify-center text-sm font-semibold text-white ">
-              <div className='w-9 h-9 overflow-hidden rounded-full'>
-                <img
-                  src={opponentImageUrl}
-                  alt={t("ui.opponentProfile")}
-                />
-              </div>
+              <Avatar src={opponentImageUrl} name={opponentName} size={36} alt={t("ui.opponentProfile")} />
               <span
                 className={`absolute -bottom-0.5 -right-0.5 z-10 w-3 h-3 rounded-full border-2 border-neutral-900 ${isActive ? "bg-emerald-400" : "bg-neutral-600"
                   }`}
@@ -116,7 +104,7 @@ export const MobileCard = () => {
             </div>
 
             <div className='flex flex-col text-start'>
-              <span className="text-white text-sm font-medium">{opponentName}</span>
+              <span className="text-white text-sm font-medium max-w-[72px] truncate" title={opponentName}>{opponentName}</span>
               <span
                 className={`text-xs ${isActive ? "text-emerald-400" : "text-neutral-500"
                   }`}
