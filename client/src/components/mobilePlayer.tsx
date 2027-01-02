@@ -67,7 +67,7 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ myTargetCard }) => {
           )}
         </div>
         <div className="flex-1 min-w-0 leading-tight">
-          <p className="text-white font-semibold text-[13px] truncate">
+          <p className="text-white font-semibold text-[11px] truncate">
             {myTargetCard.name}
           </p>
           <p className="flex items-center gap-1 text-[11px] text-white/60 truncate mt-0.5">
@@ -75,9 +75,11 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ myTargetCard }) => {
             <span className="truncate">{myTargetCard.club}</span>
             <span aria-hidden="true" className="text-white/30">·</span>
             <span className="truncate">{myTargetCard.nationality}</span>
+            <span aria-hidden="true" className="text-white/30">·</span>
+            <span className="truncate">{myTargetCard.position}</span>
           </p>
         </div>
-        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-emerald-300/90 bg-emerald-400/10 border border-emerald-400/20 rounded-full px-2 py-1">
+        <span className="shrink-0 text-[8px] font-semibold uppercase tracking-wide text-emerald-300/90 bg-emerald-400/10 border border-emerald-400/20 rounded-full px-2 py-1">
           {t("ui.yourPlayerCard")}
         </span>
       </button>

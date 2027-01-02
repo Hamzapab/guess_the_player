@@ -56,7 +56,7 @@ export const MobileCard = () => {
                 }`}
             />
            <span
-              className={`text-lg font-semibold tabular-nums w-7 text-right transition-colors duration-300 ${secondsLeft <= 10 ? "text-red-400" : "text-[#92A4C9]"
+              className={`text-sm font-semibold tabular-nums w-7 text-right transition-colors duration-300 ${secondsLeft <= 10 ? "text-red-400" : "text-[#92A4C9]"
                 }`}
             >
               {secondsLeft}{t("ui.secondsAbbr")}

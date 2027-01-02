@@ -79,7 +79,7 @@ export const VoiceNotePlayer: React.FC<Props> = ({ voiceId, duration = 0 }) => {
   }
 
   return (
-    <span className="flex items-center gap-2 min-w-40" dir="ltr">
+    <span className="flex items-center gap-2 min-w-44 px-2 py-1.5" dir="ltr">
       <button
         type="button"
         onClick={toggle}

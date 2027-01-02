@@ -165,6 +165,13 @@ export const InterrogationChat: React.FC = () => {
   };
 
   const history = useGameStore((state) => state.history);
+  const feedRef = useRef<HTMLDivElement | null>(null);
+
+  // Keep the newest message in view without manual scrolling.
+  useEffect(() => {
+    const feed = feedRef.current;
+    if (feed) feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' });
+  }, [history]);
   const currentTurn = useGameStore((state) => state.currentTurn);
   const currentUser = useCurrentUser();
   const localUserId = currentUser.id;
@@ -229,7 +236,7 @@ export const InterrogationChat: React.FC = () => {
       )}
 
       {/* HISTORY FEED */}
-      <div className="flex-1 p-4 overflow-y-auto flex flex-col gap-3 scroll-y">
+      <div ref={feedRef} className="flex-1 p-4 overflow-y-auto flex flex-col gap-3 scroll-y">
         {history.length === 0 ? (
           <div className="h-full flex items-center justify-center text-gray-500 italic">
             {t("chat.emptyHistory")}
