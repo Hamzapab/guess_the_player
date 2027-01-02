@@ -2,6 +2,7 @@ import { useGameStore } from '../store/useGameStore';
 import { useCurrentUser } from '../hooks/useCurrentUser';
 import { HelpCircle, Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Avatar } from './Avatar';
 
 
 export const OpponentCard = () => {
@@ -30,15 +31,7 @@ export const OpponentCard = () => {
       <div className="w-full flex items-center justify-between  mb-1">
         <div className="relative shrink-0 flex gap-4">
           <div className="w-9 h-9  relative rounded-full flex items-center justify-center text-sm font-semibold text-white ">
-            <div className='w-9 h-9 overflow-hidden rounded-full'>
-              <img
-                src={opponentImageUrl}
-                alt={t("ui.opponentProfile")}
-                width={36}
-                height={36}
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <Avatar src={opponentImageUrl} name={opponentName} size={36} alt={t("ui.opponentProfile")} />
             <span
               className={`absolute -bottom-0.5 -right-0.5 z-10 w-3 h-3 rounded-full border-2 border-neutral-900 ${isActive ? "bg-emerald-400" : "bg-neutral-600"
                 }`}
@@ -46,7 +39,7 @@ export const OpponentCard = () => {
           </div>
 
           <div className='flex flex-col text-start'>
-            <span className="text-white text-sm font-medium">{opponentName}</span>
+            <span className="text-white text-sm font-medium max-w-[160px] truncate" title={opponentName}>{opponentName}</span>
             <span
               className={`text-xs ${isActive ? "text-emerald-400" : "text-neutral-500"
                 }`}
