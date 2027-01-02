@@ -4,6 +4,7 @@ import { useGameStore } from '../store/useGameStore';
 import { useCurrentUser } from '../hooks/useCurrentUser';
 import { submitQuestion, submitAnswer, submitVoiceQuestion } from '../store/gameActions';
 import { VoiceNotePlayer } from './VoiceNotePlayer';
+import { Avatar } from './Avatar';
 import { useTranslation } from 'react-i18next';
 
 
@@ -238,7 +239,7 @@ export const InterrogationChat: React.FC = () => {
             const isMe = item.playerId === localUserId;
             const playerInfo = isMe
               ? { imageUrl: currentUser.imageUrl, name: currentUser.username ?? t("ui.you") }
-              : players[item.playerId];
+              : { imageUrl: players[item.playerId]?.imageUrl, name: players[item.playerId]?.username };
 
             return (
               <div key={item.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} text-xs`}>
@@ -247,13 +248,7 @@ export const InterrogationChat: React.FC = () => {
                               ${!isMe && item.action === 'answer' ? 'hidden' : ''}
                               ${isMe && item.action === 'answer' ? 'hidden' : ''}
                               `}>
-                  <span className="w-6 h-6 rounded-full overflow-hidden shrink-0">
-                    <img
-                      src={playerInfo?.imageUrl}
-                      alt={playerInfo?.imageUrl}
-                      className="w-full h-full object-cover"
-                    />
-                  </span>
+                  <Avatar src={playerInfo?.imageUrl} name={playerInfo?.name} size={24} />
                   <div
                     className={`max-w-[80%] px-3 py-2 text-xs rounded-2xl
                       ${item.action === 'question_timed'
@@ -289,15 +284,9 @@ export const InterrogationChat: React.FC = () => {
                 {/* Badge row  */}
                 {(item.details.answer !== 'pending' && item.action !== "question_timed") && (
                   <div className={`flex gap-1.5 items-end ${isMe ? 'flex-row-reverse' : ''}`}>
-                    <span className="w-6 h-6 rounded-full overflow-hidden shrink-0">
-                      <img
-                        src={playerInfo?.imageUrl}
-                        alt=""
-                        className={`w-full h-full object-cover
-                           ${(item.details.answer !== 'no' && item.details.answer !== 'yes') ? 'hidden' : ''}
-                          `}
-                      />
-                    </span>
+                    {(item.details.answer === 'yes' || item.details.answer === 'no') && (
+                      <Avatar src={playerInfo?.imageUrl} name={playerInfo?.name} size={24} />
+                    )}
                   <span
                     className={`flex items-center gap-1 text-xs font-bold mt-1 px-2 py-1 rounded-full ${item.details.answer === 'yes'
                       ? 'text-green-400'

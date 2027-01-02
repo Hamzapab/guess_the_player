@@ -1,9 +1,11 @@
 import { useGameStore } from '../store/useGameStore';
 import { useSocketStore } from '../store/socketStore';
 import { useCurrentUser } from '../hooks/useCurrentUser';
-import { User, Shield, Trophy, Clock } from "lucide-react";
+import { Shield, Trophy, Clock } from "lucide-react";
 import { capitalizeName } from '../utils/capitalizeName';
 import { useTranslation } from 'react-i18next';
+import { Avatar } from './Avatar';
+import { PlayerImage } from './PlayerImage';
 
 export const TargetCard = () => {
   const { t } = useTranslation();
@@ -38,12 +40,7 @@ export const TargetCard = () => {
       <div className="w-full flex items-center justify-between  mb-1">
         <div className="relative shrink-0 flex gap-4">
           <div className="w-9 h-9  relative rounded-full flex items-center justify-center text-sm font-semibold text-white ">
-            <div className='w-9 h-9 overflow-hidden rounded-full'>
-              <img
-                src={currentUser.imageUrl}
-                alt={t("ui.profileImage")}
-              />
-            </div>
+            <Avatar src={currentUser.imageUrl} name={currentUser.username} size={36} alt={t("ui.profileImage")} />
             <span
               className={`absolute -bottom-0.5 -right-0.5 z-10 w-3 h-3 rounded-full border-2 border-neutral-900 ${isActive ? "bg-emerald-400" : "bg-neutral-600"
                 }`}
@@ -102,15 +99,11 @@ export const TargetCard = () => {
 
         <div className="mt-0 h-56">
           <div className="relative h-56 w-full">
-          {myTargetCard.imageUrl ? (
-              <img
-                src={myTargetCard.imageUrl }
-                alt={myTargetCard.name}
-                className="h-full w-full object-cover object-top"
-              />
-          ) : (
-            <User className="w-28 h-28 text-white/15" strokeWidth={1} />
-          )}
+          <PlayerImage
+            src={myTargetCard.imageUrl}
+            name={myTargetCard.name}
+            className="h-full w-full object-cover object-top"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#250b12] via-transparent to-transparent" />
           </div>
         </div>

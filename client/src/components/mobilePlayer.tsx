@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Shield, Trophy, User, X } from "lucide-react";
 import { useTranslation } from 'react-i18next';
+import { PlayerImage } from './PlayerImage';
 
 interface PlayerCardProps {
   myTargetCard: {
@@ -94,13 +95,11 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ myTargetCard }) => {
             onClick={(e) => e.stopPropagation()} 
             className="relative w-full sm:max-w-sm max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-gradient-to-b from-[#3a1620] via-[#241119] to-[#120a10] border border-white/10 shadow-2xl"
           >
-            {myTargetCard.imageUrl && (
-              <img
-                src={myTargetCard.imageUrl}
-                alt={myTargetCard.name}
-                className="absolute inset-0 w-full h-40 object-cover object-top opacity-40"
-              />
-            )}
+            <PlayerImage
+              src={myTargetCard.imageUrl}
+              name={myTargetCard.name}
+              className="absolute inset-0 w-full h-40 object-cover object-top opacity-40"
+            />
 
             <button
               type="button"
